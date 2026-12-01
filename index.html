@@ -261,7 +261,7 @@ dl.sk dd{margin-bottom:10px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* ---------- Desk strip, results tape, command palette ---------- */
+/* ---------- Desk strip, command palette ---------- */
 .strip{border-bottom:1px solid var(--rule);padding:0 var(--gut);font:13px/1 var(--mono);color:var(--mute);background:var(--bg)}
 .strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
 .clocks{display:flex;gap:26px;white-space:nowrap}
@@ -270,13 +270,6 @@ dl.sk dd{margin-bottom:10px}
 .strip button:hover,.cmd:hover{color:var(--ink);border-color:var(--acc)}
 .cmd{min-height:40px;margin-left:auto}
 .top .wrap{gap:14px}
-.tape{overflow:hidden;border-bottom:1px solid var(--rule);background:var(--panel);font:13px/1 var(--mono);white-space:nowrap}
-.tape>div{display:inline-flex;animation:tape 70s linear infinite}
-.tape:hover>div{animation-play-state:paused}
-.tape ul{display:inline-flex;list-style:none;margin:0;padding:12px 0}
-.tape li{padding:0 26px;border-right:1px solid var(--rule);color:var(--mute)}
-.tape b{font-weight:500;color:var(--acc);margin-left:8px}
-@keyframes tape{to{transform:translateX(-50%)}}
 .pal{width:min(600px,calc(100vw - 32px));margin:12vh auto auto;padding:0;background:var(--panel);color:var(--ink);border:1px solid #3b4c5a}
 .pal::backdrop{background:#05090dcc}
 .pal label{display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--rule);font:500 16px var(--mono);color:var(--acc)}
@@ -322,9 +315,7 @@ dl.sk dd{margin-bottom:10px}
 .motion .play-in rect{animation:tab .25s both;animation-delay:calc(var(--i)*22ms)}
 .motion .wait :is(s,.bar,.w,.ci,.pt,.lb,.cells i,rect){opacity:0}
 @keyframes growx{from{transform:scaleX(0)}}
-html:not(.motion) .tape>div{animation:none}
-html:not(.motion) .tape{overflow-x:auto}
-@media print{.strip,.tape,.mc,.cmd{display:none}.motion .wait *{opacity:1!important}}
+@media print{.strip,.mc,.cmd{display:none}.motion .wait *{opacity:1!important}}
 @media(max-width:900px){.cmd{margin-left:auto}.clocks{gap:18px}.clocks span:nth-child(n+4){display:none}}
 @media(max-width:680px){
 .mc-grid{grid-template-columns:minmax(0,1fr)}
@@ -336,8 +327,58 @@ html:not(.motion) .tape{overflow-x:auto}
 .clocks span:nth-child(n+3){display:none}
 .cmd .k{display:none}
 }
-@media(max-width:760px){.mc-grid{grid-template-columns:minmax(0,1fr)}.mc-side{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:900px){.mc-grid{grid-template-columns:minmax(0,1fr)}.mc-side{border-left:0;border-top:1px solid var(--rule)}}
 @media(max-width:420px){.clocks span:nth-child(n+2){display:none}}
+
+/* ---------- Anime layer: night-city hero, eyecatch cards, motion details ---------- */
+:root{--pink:#ff9fbd;--zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.pitch{padding-bottom:190px;background-image:none;justify-content:flex-start}
+.pitch>#scene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sky-note{position:absolute!important;right:14px;bottom:8px;margin:0;font:13px/1.4 var(--mono);color:#b6c2cd}
+h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);margin-left:.8em;white-space:nowrap}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:linear-gradient(90deg,var(--acc),var(--pink));transform:scaleX(var(--p,0));transform-origin:left}
+/* Eyecatch: a short diagonal card when the section changes */
+.eye{position:fixed;inset:0;z-index:8;pointer-events:none;display:none;place-content:center;text-align:center;background:repeating-conic-gradient(from 0deg at 50% 50%,#0f1d27 0 2deg,#0b1117 2deg 6deg)}
+.eye b{display:block;font:500 clamp(54px,11vw,132px)/1.1 var(--zh);color:var(--ink);letter-spacing:.08em}
+.eye span{font:500 clamp(15px,2vw,20px) var(--mono);color:var(--acc)}
+.eye::after{content:"";position:absolute;left:0;right:0;top:50%;height:clamp(150px,24vw,290px);transform:translateY(-50%) skewY(-4deg);border-block:3px solid var(--acc);background:#111b24;z-index:-1}
+.motion .eye.on{display:grid;animation:eye .8s cubic-bezier(.7,0,.2,1) both}
+.motion .eye.on b{animation:slide-l .45s cubic-bezier(.1,.8,.2,1) both}
+.motion .eye.on span{animation:slide-r .45s cubic-bezier(.1,.8,.2,1) both}
+@keyframes eye{0%,50%{clip-path:polygon(0 0,130% 0,115% 100%,-15% 100%)}100%{clip-path:polygon(130% 0,130% 0,115% 100%,115% 100%)}}
+@keyframes slide-l{from{transform:translateX(-12vw);opacity:0}}
+@keyframes slide-r{from{transform:translateX(12vw);opacity:0}}
+/* Portrait: focus brackets */
+.portrait .frame::before,.portrait .frame::after{content:"";position:absolute;z-index:1;width:34px;height:34px;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.portrait .frame::before{left:14px;top:14px;border:solid var(--acc);border-width:2px 0 0 2px}
+.portrait .frame::after{right:14px;bottom:14px;border:solid var(--pink);border-width:0 2px 2px 0}
+.motion .portrait:hover .frame::before{transform:translate(14px,14px)}
+.motion .portrait:hover .frame::after{transform:translate(-14px,-14px)}
+/* Panels tilt towards the pointer, with a slash of light */
+.tilt{position:relative;overflow:hidden}
+.motion .tilt{transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out,border-color .25s}
+.tilt::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-40%;width:22%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,#36d6c01f,transparent);pointer-events:none}
+.motion .tilt:hover::after{animation:glint .8s ease-out}
+@keyframes glint{to{left:125%}}
+/* Headings: ink stroke */
+.head h2{position:relative;padding-bottom:8px}
+.head h2::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:linear-gradient(90deg,var(--acc),var(--pink) 70%,transparent);clip-path:polygon(0 30%,96% 0,100% 50%,96% 100%,0 70%);transform-origin:left}
+.motion .head.wait h2::after{transform:scaleX(0)}
+.motion .head.play-in h2::after{animation:growx .7s cubic-bezier(.2,.8,.2,1) both}
+/* Hero entrance and click sparks */
+.motion .pitch>:is(.eyebrow,h1,.intro,.ctas){animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.motion .pitch>h1{animation-delay:.08s}
+.motion .pitch>.intro{animation-delay:.18s}
+.motion .pitch>.ctas{animation-delay:.28s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.motion .btn{position:relative;overflow:hidden}
+.motion .btn::after{content:"";position:absolute;inset:0;background:#ffffff55;transform:translateX(-120%) skewX(-20deg)}
+.motion .btn:hover::after{transition:transform .5s;transform:translateX(120%) skewX(-20deg)}
+.spark{position:fixed;z-index:9;width:3px;height:18px;margin:-9px -1.5px;pointer-events:none;background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%);animation:spark .45s ease-out forwards}
+@keyframes spark{from{transform:rotate(var(--a)) translateY(-8px)}to{transform:rotate(var(--a)) translateY(-44px) scaleY(.2);opacity:0}}
+@media(max-width:900px){.pitch{padding-bottom:150px}}
+@media(max-width:680px){.pitch{padding-bottom:170px}}
+@media print{.eye,.progress,#scene{display:none!important}}
 </style>
 </head>
 <body>
@@ -356,18 +397,20 @@ html:not(.motion) .tape{overflow-x:auto}
       <a class="cv" href="assets/Yash_Yadav_CV.pdf" download>Download CV</a>
     </nav>
   </div>
+<div class="progress" aria-hidden="true"></div>
 </header>
 
 <div class="strip"><div class="wrap">
   <div class="clocks"><span>New Delhi<b data-tz="Asia/Kolkata"></b></span><span>Taipei<b data-tz="Asia/Taipei"></b></span><span>London<b data-tz="Europe/London"></b></span><span>New York<b data-tz="America/New_York"></b></span></div>
   <button type="button" id="motion">Pause motion</button>
 </div></div>
-<div class="tape" role="region" aria-label="Results from my papers and projects" tabindex="0"><div><ul><li>Expiry paper, whole-day variance<b>−2.4%, not significant</b></li><li>Expiry paper, 15:00–15:30 variance<b>+53% [+40.5, +66.7]</b></li><li>Firewall, attacks detected<b>55.9% → 92.1%</b></li><li>Firewall, false positives<b>0% → 1.8%</b></li><li>Emergency vehicle, fused AUPRC<b>0.917</b></li><li>AAD, 1,325 sensitivities<b>4.2× one pricing</b></li><li>AAD calibration, mean z²<b>1.03 [1.00, 1.06]</b></li><li>ECL, PD Gini out of time<b>0.69–0.75</b></li><li>ECL, modelled / provision, USD m<b>154.7 / 1,229.9</b></li></ul><ul aria-hidden="true"><li>Expiry paper, whole-day variance<b>−2.4%, not significant</b></li><li>Expiry paper, 15:00–15:30 variance<b>+53% [+40.5, +66.7]</b></li><li>Firewall, attacks detected<b>55.9% → 92.1%</b></li><li>Firewall, false positives<b>0% → 1.8%</b></li><li>Emergency vehicle, fused AUPRC<b>0.917</b></li><li>AAD, 1,325 sensitivities<b>4.2× one pricing</b></li><li>AAD calibration, mean z²<b>1.03 [1.00, 1.06]</b></li><li>ECL, PD Gini out of time<b>0.69–0.75</b></li><li>ECL, modelled / provision, USD m<b>154.7 / 1,229.9</b></li></ul></div></div>
 <dialog class="pal" id="pal" aria-label="Command palette">
   <label>&gt;<input type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-label="Command" placeholder="Type a command, e.g. EXPIRY" autocomplete="off" spellcheck="false"></label>
   <ul id="pal-list" role="listbox" aria-label="Commands"></ul>
   <p>Arrow keys to move, Enter to go, Esc to close</p>
 </dialog>
+
+<div class="eye" aria-hidden="true"><b lang="zh-Hant"></b><span></span></div>
 
 <main id="main" tabindex="-1">
 <!-- ============ HOME ============ -->
@@ -377,10 +420,12 @@ html:not(.motion) .tape{overflow-x:auto}
   <div class="band desk"><div class="wrap">
   <div class="hero">
     <div class="pitch">
+      <canvas id="scene" aria-hidden="true"></canvas>
       <p class="eyebrow">Computer Science Undergraduate · Researcher</p>
       <h1>Building at the intersection of AI, machine learning and quantitative finance.</h1>
       <p class="intro">I’m Yash Yadav, a fourth-year B.Tech Computer Science undergraduate at Bennett University. My research experience spans artificial intelligence and machine learning, while my growing research interests focus on quantitative finance, financial econometrics and computational methods.</p>
       <div class="ctas"><a class="btn" href="#research">Explore Research</a><a class="go dl" href="assets/Yash_Yadav_CV.pdf" download>Download CV</a></div>
+      <p class="sky-note">Skyline: a GBM path, heights capped</p>
     </div>
     <figure class="portrait">
       <div class="frame">
@@ -415,7 +460,7 @@ html:not(.motion) .tape{overflow-x:auto}
 
   <!-- Research interests -->
   <section class="band"><div class="wrap">
-    <div class="head"><h2>Research interests</h2></div>
+    <div class="head"><h2>Research interests<span class="zh" lang="zh-Hant" aria-hidden="true">研究興趣</span></h2></div>
     <div class="duo">
       <article class="panel">
         <div class="bar-h"><b>Research experience</b></div>
@@ -438,7 +483,7 @@ html:not(.motion) .tape{overflow-x:auto}
 
   <!-- Selected research -->
   <section class="band"><div class="wrap">
-    <div class="head"><h2>Selected research</h2><a class="go" href="#research">All research</a></div>
+    <div class="head"><h2>Selected research<span class="zh" lang="zh-Hant" aria-hidden="true">精選研究</span></h2><a class="go" href="#research">All research</a></div>
     <ul class="works duo">
       <li class="panel wide">
         <div class="bar-h"><b>Quantitative Finance</b><span class="status">Working Paper</span></div>
@@ -496,7 +541,7 @@ html:not(.motion) .tape{overflow-x:auto}
 
   <!-- Industry experience -->
   <section class="band"><div class="wrap">
-    <div class="head"><h2>Industry Experience</h2></div>
+    <div class="head"><h2>Industry Experience<span class="zh" lang="zh-Hant" aria-hidden="true">實務經驗</span></h2></div>
     <article class="panel wide">
       <div class="split ask">
         <div class="body">
@@ -520,7 +565,7 @@ html:not(.motion) .tape{overflow-x:auto}
 
   <!-- Selected projects -->
   <section class="band"><div class="wrap">
-    <div class="head"><h2>Selected projects</h2><a class="go" href="#projects">All projects</a></div>
+    <div class="head"><h2>Selected projects<span class="zh" lang="zh-Hant" aria-hidden="true">精選專案</span></h2><a class="go" href="#projects">All projects</a></div>
     <div class="duo">
       <article class="panel">
         <div class="bar-h"><b>Credit risk and machine learning</b><span>Project</span></div>
@@ -563,7 +608,7 @@ html:not(.motion) .tape{overflow-x:auto}
 <section data-tab="about" id="about" hidden>
   <div class="band"><div class="wrap about-top">
     <div>
-    <h1>About</h1>
+    <h1>About<span class="zh" lang="zh-Hant" aria-hidden="true">關於</span></h1>
     <p class="lede" style="margin-top:18px">Computer Science undergraduate with research experience in Artificial Intelligence and Machine Learning, and a deep interest in Quantitative Finance.</p>
     <p class="lede mute">My two accepted conference papers are in AI and machine learning. My working paper is in financial econometrics, and my long-term direction is quantitative finance, financial modelling, computational finance and risk analytics.</p>
     </div>
@@ -607,7 +652,7 @@ html:not(.motion) .tape{overflow-x:auto}
 <!-- ============ RESEARCH ============ -->
 <section data-tab="research" id="research" hidden>
   <div class="band"><div class="wrap">
-    <h1>Research</h1>
+    <h1>Research<span class="zh" lang="zh-Hant" aria-hidden="true">研究</span></h1>
     <p class="lede mute" style="margin-top:14px">One working paper in financial econometrics and two accepted conference papers in machine learning. Each paper has a short video walkthrough of the question, method and results.</p>
     <div class="jump">
       <a href="#options-expiry">Options expiry in India</a>
@@ -724,7 +769,7 @@ html:not(.motion) .tape{overflow-x:auto}
 <!-- ============ PROJECTS ============ -->
 <section data-tab="projects" id="projects" hidden>
   <div class="band"><div class="wrap">
-    <h1>Quantitative projects</h1>
+    <h1>Quantitative projects<span class="zh" lang="zh-Hant" aria-hidden="true">量化專案</span></h1>
     <p class="lede mute" style="margin-top:14px">Two research-grade builds, each validated against a closed form or out-of-time data before any result is reported.</p>
   </div></div>
 
@@ -785,7 +830,7 @@ html:not(.motion) .tape{overflow-x:auto}
 <!-- ============ EXPERIENCE ============ -->
 <section data-tab="experience" id="experience" hidden>
   <div class="band"><div class="wrap">
-    <h1>Experience</h1>
+    <h1>Experience<span class="zh" lang="zh-Hant" aria-hidden="true">經歷</span></h1>
   </div></div>
   <article class="band" id="ey"><div class="wrap paper">
     <div>
@@ -1131,6 +1176,192 @@ html:not(.motion) .tape{overflow-x:auto}
   if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; go(); }).observe($("#mc"));
   if ("ResizeObserver" in window) { const mcRo = new ResizeObserver(() => { if (!raf) draw(); }); mcRo.observe(cPaths); mcRo.observe(cConv); }
   if (document.fonts) document.fonts.ready.then(() => { if (!raf) draw(); });
+}
+</script>
+<script>
+/* ============ Anime layer. Everything here is decorative and stops with "Pause motion". ============ */
+{
+  const root = document.documentElement;
+  const $ = (q) => document.querySelector(q);
+  const moving = () => root.classList.contains("motion");
+
+  /* Reading progress */
+  const bar = $(".progress");
+  const prog = () => { const m = root.scrollHeight - innerHeight; bar.style.setProperty("--p", m > 0 ? Math.min(scrollY / m, 1) : 0); };
+  addEventListener("scroll", prog, { passive: true });
+  addEventListener("resize", prog);
+  prog();
+
+  /* Eyecatch card on section change */
+  const NAMES = { overview: ["首頁", "Home"], about: ["關於", "About"], research: ["研究", "Research"], projects: ["專案", "Projects"], experience: ["經歷", "Experience"] };
+  const eye = $(".eye");
+  const shown = () => (document.querySelector("[data-tab]:not([hidden])") || {}).id;
+  let last = shown();
+  addEventListener("hashchange", () => {
+    prog();
+    const now = shown();
+    if (now === last) return;
+    last = now;
+    if (!moving()) return;
+    eye.firstElementChild.textContent = NAMES[now][0];
+    eye.lastElementChild.textContent = NAMES[now][1];
+    eye.classList.remove("on");
+    void eye.offsetWidth;
+    eye.classList.add("on");
+  });
+  eye.addEventListener("animationend", (e) => { if (e.target === eye) eye.classList.remove("on"); });
+
+  /* Headings draw their stroke when seen */
+  if ("IntersectionObserver" in window) {
+    const hs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.replace("wait", "play-in"); hs.unobserve(e.target); } }), { threshold: 0.6 });
+    document.querySelectorAll(".head").forEach(h => { h.classList.add("wait"); hs.observe(h); });
+  }
+
+  /* Metric digits decode once */
+  if (moving()) document.querySelectorAll(".metrics dd").forEach((el, k) => {
+    const end = el.textContent;
+    let i = 0;
+    const id = setInterval(() => {
+      if (++i > 12 + k * 5) { clearInterval(id); el.textContent = end; }
+      else el.textContent = "0" + Math.floor(Math.random() * 10);
+    }, 50);
+  });
+
+  /* Panel tilt (mouse only) */
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) document.querySelectorAll("#overview .panel:not(.mc)").forEach(p => {
+    p.classList.add("tilt");
+    p.addEventListener("pointermove", (e) => {
+      const b = p.getBoundingClientRect(), k = Math.min(2.2, 1100 / b.width);
+      p.style.setProperty("--ry", ((e.clientX - b.left) / b.width - 0.5) * 2 * k + "deg");
+      p.style.setProperty("--rx", (0.5 - (e.clientY - b.top) / b.height) * 2 * k + "deg");
+    });
+    p.addEventListener("pointerleave", () => { p.style.setProperty("--rx", "0deg"); p.style.setProperty("--ry", "0deg"); });
+  });
+
+  /* Click sparks on links and buttons */
+  document.addEventListener("pointerdown", (e) => {
+    if (!moving() || !e.target.closest("a,button")) return;
+    for (let i = 0; i < 8; i++) {
+      const s = document.createElement("i");
+      s.className = "spark";
+      s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--a:${i * 45}deg;--c:${i % 2 ? "#36d6c0" : "#ff9fbd"}`;
+      s.addEventListener("animationend", () => s.remove());
+      document.body.appendChild(s);
+    }
+  });
+
+  /* Hero scene. Building heights follow a simulated geometric Brownian motion path, capped to fit. */
+  const cv = $("#scene"), g = cv.getContext("2d");
+  let W = 0, H = 0, raf = 0, prev = 0, t = 4, inView = true, px = 0, py = 0, sky = null, near = [], far = [], stars = [], petals = [], cat = null, sd = 11;
+  const r = () => (sd = sd * 16807 % 2147483647) / 2147483647;
+  const norm = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(2 * Math.PI * r());
+  const row = (unit, base, vol, cap) => {
+    const out = [];
+    let s = 1, x = 0;
+    while (x < W) {
+      const w = unit * (0.75 + r() * 0.7);
+      s *= Math.exp(-vol * vol / 2 + vol * norm());
+      const h = Math.max(base * 0.45, Math.min(base * s, cap)), win = [];
+      for (let yy = 12; yy < h - 8; yy += 13) for (let xx = 7; xx < w - 9; xx += 11) if (r() < 0.3) win.push([xx, yy, r()]);
+      out.push({ x, w, h, win, mast: r() < 0.22 });
+      x += w;
+    }
+    return out;
+  };
+  const build = () => {
+    sd = 11;
+    const u = Math.max(30, Math.min(W / 18, 54)), band = W < 600 ? 120 : 150;
+    far = row(u * 0.8, band * 0.8, 0.12, band * 1.12);
+    near = row(u, band * 0.5, 0.2, band * 0.72);
+    stars = Array.from({ length: Math.round(W / 14) }, () => [r() * W, r() * H * 0.62, 0.5 + r() * 1.1, r() * 6.3]);
+    petals = Array.from({ length: W < 600 ? 12 : 24 }, () => ({ x: r() * W, y: r() * H, s: 3 + r() * 4, v: 14 + r() * 20, p: r() * 6.3, c: r() < 0.5 ? "#ff9fbd" : "#ffc4d6" }));
+    const spot = near.reduce((a, b) => Math.abs(b.x + b.w / 2 - W * 0.6) < Math.abs(a.x + a.w / 2 - W * 0.6) ? b : a);
+    cat = { x: spot.x + spot.w / 2, b: spot };
+    sky = g.createLinearGradient(0, 0, 0, H);
+    sky.addColorStop(0, "#0d161f"); sky.addColorStop(0.5, "#12242f"); sky.addColorStop(0.8, "#22344a"); sky.addColorStop(1, "#4b3d5c");
+  };
+  const size = () => {
+    const d = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return;
+    if (w !== W || h !== H) { W = w; H = h; cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); build(); }
+    draw();
+  };
+  const disc = (x, y, q, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, q, 0, 7); g.fill(); };
+  const cloud = (x, y, k, dark, light) => {
+    const puffs = [[0, 0, 26], [28, -10, 34], [64, -4, 28], [92, 4, 20], [-24, 6, 18]];
+    puffs.forEach(p => disc(x + p[0] * k, y + p[1] * k, p[2] * k, dark));
+    g.save(); g.beginPath(); puffs.forEach(p => { g.moveTo(x + p[0] * k + p[2] * k, y + p[1] * k); g.arc(x + p[0] * k, y + p[1] * k, p[2] * k, 0, 7); }); g.clip();
+    puffs.forEach(p => disc(x + (p[0] + 5) * k, y + (p[1] - 8) * k, p[2] * k * 0.86, light));
+    g.restore();
+  };
+  const block = (b, base, col, edge, winA) => {
+    const y = base - b.h;
+    g.fillStyle = col; g.fillRect(b.x, y, b.w + 1, b.h);
+    g.fillStyle = edge; g.fillRect(b.x + b.w - 4, y, 4, b.h); g.fillRect(b.x, y, b.w, 2);
+    if (b.mast) { g.fillStyle = col; g.fillRect(b.x + b.w * 0.5, y - 18, 2, 18); g.globalAlpha = 0.55 + 0.45 * Math.sin(t * 1.4 + b.x); disc(b.x + b.w * 0.5 + 1, y - 18, 2, "#ff9fbd"); g.globalAlpha = 1; }
+    b.win.forEach(w => { g.globalAlpha = winA * (0.72 + 0.28 * Math.sin(t * 0.5 + w[2] * 40)); g.fillStyle = w[2] < 0.6 ? "#ffd9a0" : w[2] < 0.85 ? "#36d6c0" : "#ff9fbd"; g.fillRect(b.x + w[0], y + w[1], 4, 6); });
+    g.globalAlpha = 1;
+  };
+  const drawCat = (x, y) => {
+    const breath = Math.sin(t * 1.8) * 0.6, sway = Math.sin(t * 1.3) * 9, dx = px - x, dy = py - (y - 34), m = Math.hypot(dx, dy) || 1, ex = dx / m * 1.6, ey = dy / m * 1.2, blink = t % 4.6 > 4.45, ear = t % 7 > 6.75 ? 3 : 0, body = "#070c11", rim = "#36d6c0";
+    g.lineCap = "round"; g.lineJoin = "round";
+    g.strokeStyle = rim; g.lineWidth = 7; g.beginPath(); g.moveTo(x + 12, y - 3); g.quadraticCurveTo(x + 32, y - 2, x + 30 + sway, y - 26); g.stroke();
+    g.strokeStyle = body; g.lineWidth = 5; g.stroke();
+    const shape = () => {
+      g.beginPath(); g.moveTo(x - 15, y); g.bezierCurveTo(x - 17, y - 20, x - 8, y - 26 - breath, x, y - 26 - breath); g.bezierCurveTo(x + 8, y - 26 - breath, x + 18, y - 18, x + 15, y); g.closePath();
+      g.moveTo(x + 13, y - 33); g.arc(x, y - 33, 13, 0, 7);
+      g.moveTo(x - 13, y - 35); g.lineTo(x - 12, y - 53); g.lineTo(x - 2, y - 44); g.closePath();
+      g.moveTo(x + 13, y - 35); g.lineTo(x + 12 + ear, y - 53 + ear); g.lineTo(x + 2, y - 44); g.closePath();
+    };
+    g.lineWidth = 2.5; g.strokeStyle = rim; shape(); g.stroke(); g.fillStyle = body; shape(); g.fill(); g.beginPath(); g.moveTo(x - 12, y - 35); g.lineTo(x - 11, y - 51); g.lineTo(x - 2, y - 42); g.closePath(); g.fill(); g.beginPath(); g.moveTo(x + 12, y - 35); g.lineTo(x + 11 + ear, y - 51 + ear); g.lineTo(x + 2, y - 42); g.closePath(); g.fill(); disc(x, y - 33, 12.4, body); g.fillStyle = body; g.beginPath(); g.ellipse(x, y - 10, 12.5, 13, 0, 0, 7); g.fill();
+    if (blink) { g.strokeStyle = rim; g.lineWidth = 1.6; g.beginPath(); g.moveTo(x - 8, y - 33); g.lineTo(x - 3, y - 33); g.moveTo(x + 3, y - 33); g.lineTo(x + 8, y - 33); g.stroke(); }
+    else [-5.5, 5.5].forEach(k => { g.fillStyle = "#a3e6a1"; g.beginPath(); g.ellipse(x + k, y - 33, 3.7, 4.4, 0, 0, 7); g.fill(); g.fillStyle = body; g.beginPath(); g.ellipse(x + k + ex, y - 33 + ey, 1.5, 3.2, 0, 0, 7); g.fill(); disc(x + k + ex * 0.5 + 1, y - 35 + ey * 0.4, 0.9, "#fff"); });
+    disc(x, y - 27.5, 1.1, "#ff9fbd");
+  };
+  const draw = () => {
+    if (!W) return;
+    g.fillStyle = sky; g.fillRect(0, 0, W, H);
+    stars.forEach(s => { if (W < 760) return; g.globalAlpha = 0.25 + 0.35 * (1 + Math.sin(t * 1.1 + s[3])) / 2; disc(s[0], s[1], s[2], "#e8edf2"); });
+    g.globalAlpha = 1;
+    const small = W < 760, mx = W * 0.84, my = small ? H - 118 : H * 0.34, mr = small ? 27 : Math.min(W * 0.075, 66);
+    const halo = g.createRadialGradient(mx, my, mr * 0.9, mx, my, mr * 2.6); halo.addColorStop(0, "rgba(255,217,190,.22)"); halo.addColorStop(1, "rgba(255,217,190,0)"); g.fillStyle = halo; g.fillRect(mx - mr * 3, my - mr * 3, mr * 6, mr * 6);
+    disc(mx, my, mr, "#f3dcc8");
+    g.save(); g.beginPath(); g.arc(mx, my, mr, 0, 7); g.clip(); disc(mx + mr * 0.3, my + mr * 0.22, mr * 1.02, "#fff1e2"); disc(mx - mr * 0.3, my + mr * 0.3, mr * 0.16, "#e8c9b4"); disc(mx + mr * 0.2, my - mr * 0.35, mr * 0.11, "#f0d8c6"); g.restore();
+    const span = W + 340, cx = (k) => ((k + t * 7) % span) - 170;
+    cloud(cx(W * 0.95), my + mr * 0.8, small ? 0.6 : 1, "#1d3342", "#2b4858");
+    /* keep the sky quiet behind the text */
+    if (!small) { const q = g.createLinearGradient(W * 0.5, 0, W * 0.86, 0); q.addColorStop(0, "#0f1c26"); q.addColorStop(1, "#0f1c2600"); g.fillStyle = q; g.globalAlpha = 0.9; g.fillRect(0, 0, W, H * 0.74); g.globalAlpha = 1; const v = g.createLinearGradient(0, H * 0.56, 0, H); v.addColorStop(0, "#1a2a3900"); v.addColorStop(0.4, "#1f2f42"); v.addColorStop(1, "#4b3d5c"); g.fillStyle = v; g.fillRect(0, H * 0.56, W, H * 0.44); }
+    const base = H;
+    far.forEach(b => block(b, base, "#1a2b3d", "#24394d", 0.45));
+    /* elevated train */
+    const ty = base - (small ? 44 : 58), period = W + 900, tx = (t * 190) % period - 420;
+    near.forEach(b => block(b, base, "#0e1a25", "#1b3040", 0.9));
+    const cy = base - cat.b.h;
+    drawCat(cat.x, cy);
+    g.fillStyle = "#0a131b"; g.fillRect(0, ty, W, 7); for (let x = 30; x < W; x += 96) g.fillRect(x, ty, 8, base - ty);
+    for (let i = 0; i < 5; i++) { const a = tx + i * 80; if (a > W || a < -90) continue; g.fillStyle = "#d9e4ea"; g.beginPath(); g.moveTo(a + (i === 0 ? 4 : 0), ty - 22); g.lineTo(a + (i === 4 ? 64 : 77), ty - 22); g.lineTo(a + 77, ty - 1); g.lineTo(a, ty - 1); g.fill(); g.fillStyle = "#36d6c0"; g.fillRect(a, ty - 6, 77, 2); g.fillStyle = "#ffd9a0"; for (let k = 0; k < 4; k++) g.fillRect(a + 7 + k * 16, ty - 18, 11, 8); }
+    g.fillStyle = "#0a131b"; g.fillRect(0, base - 30, W, 30);
+    petals.forEach(p => { g.save(); g.translate(p.x, p.y); g.rotate(p.p + t * 0.9); g.scale(1, 0.45 + 0.4 * Math.abs(Math.sin(t * 1.3 + p.p))); g.globalAlpha = p.x < (small ? W : W * 0.82) && p.y < H - (small ? 150 : 180) || p.y > H - 36 ? 0 : 0.8; g.fillStyle = p.c; g.beginPath(); g.moveTo(0, -p.s); g.bezierCurveTo(p.s, -p.s, p.s, p.s * 0.6, 0, p.s); g.bezierCurveTo(-p.s, p.s * 0.6, -p.s, -p.s, 0, -p.s); g.fill(); g.restore(); });
+    g.globalAlpha = 1;
+  };
+  const frame = (now) => {
+    raf = 0;
+    if (now - prev > 30) {
+      const dt = Math.min((now - prev) / 1000, 0.06);
+      prev = now; t += dt;
+      petals.forEach(p => { p.x += dt * (p.v * 0.9 + 12 * Math.sin(t + p.p)); p.y += dt * p.v; if (p.y > H + 8 || p.x > W + 8) { p.x = Math.random() * W * 1.1 - W * 0.1; p.y = -8; } });
+      draw();
+    }
+    go();
+  };
+  const go = () => { if (!raf && moving() && inView && !document.hidden && cv.clientWidth) raf = requestAnimationFrame(frame); };
+  addEventListener("pointermove", (e) => { const b = cv.getBoundingClientRect(); px = e.clientX - b.left; py = e.clientY - b.top; }, { passive: true });
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { inView = es[0].isIntersecting; go(); }).observe(cv);
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => { size(); go(); }); ro.observe(cv); } else addEventListener("resize", size);
+  document.addEventListener("visibilitychange", go);
+  $("#motion").addEventListener("click", go);
+  size();
+  go();
 }
 </script>
 </body>
