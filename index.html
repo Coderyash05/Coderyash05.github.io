@@ -260,6 +260,84 @@ dl.sk dd{margin-bottom:10px}
 .plot .lab{left:0!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- Desk strip, results tape, command palette ---------- */
+.strip{border-bottom:1px solid var(--rule);padding:0 var(--gut);font:13px/1 var(--mono);color:var(--mute);background:var(--bg)}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:40px}
+.clocks{display:flex;gap:26px;white-space:nowrap}
+.clocks b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:7px}
+.strip button,.cmd{background:none;border:1px solid var(--rule);color:var(--mute);font:13px/1 var(--mono);padding:0 10px;min-height:28px;cursor:pointer;white-space:nowrap}
+.strip button:hover,.cmd:hover{color:var(--ink);border-color:var(--acc)}
+.cmd{min-height:40px;margin-left:auto}
+.top .wrap{gap:14px}
+.tape{overflow:hidden;border-bottom:1px solid var(--rule);background:var(--panel);font:13px/1 var(--mono);white-space:nowrap}
+.tape>div{display:inline-flex;animation:tape 70s linear infinite}
+.tape:hover>div{animation-play-state:paused}
+.tape ul{display:inline-flex;list-style:none;margin:0;padding:12px 0}
+.tape li{padding:0 26px;border-right:1px solid var(--rule);color:var(--mute)}
+.tape b{font-weight:500;color:var(--acc);margin-left:8px}
+@keyframes tape{to{transform:translateX(-50%)}}
+.pal{width:min(600px,calc(100vw - 32px));margin:12vh auto auto;padding:0;background:var(--panel);color:var(--ink);border:1px solid #3b4c5a}
+.pal::backdrop{background:#05090dcc}
+.pal label{display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--rule);font:500 16px var(--mono);color:var(--acc)}
+.pal input{flex:1;min-height:56px;border:0;outline:0;background:none;color:var(--ink);font:16px var(--mono)}
+.pal ul{list-style:none;margin:0;padding:6px;max-height:46vh;overflow-y:auto}
+.pal li{display:flex;justify-content:space-between;gap:16px;padding:11px 12px;cursor:pointer;font-size:15px}
+.pal li code{font:14px var(--mono);color:var(--mute)}
+.pal li[aria-selected=true]{background:var(--raise);box-shadow:inset 2px 0 var(--acc)}
+.pal p{margin:0;padding:10px 18px;border-top:1px solid var(--rule);font:13px var(--mono);color:var(--mute)}
+
+/* ---------- Live Monte Carlo instrument ---------- */
+.mc{margin-top:14px}
+.mc-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.mc-plot{position:relative;min-height:340px}
+.mc-plot canvas,.mc-conv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mc-side{border-left:1px solid var(--rule);display:flex;flex-direction:column}
+.mc-read{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;font:14px/1.3 var(--mono)}
+.mc-read dt,.mc-read dd{padding:7px 18px;margin:0;border-bottom:1px solid var(--rule);color:var(--mute)}
+.mc-read dd{color:var(--ink);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mc-read dd.hi{color:var(--acc)}
+.mc-conv{position:relative;flex:1;min-height:150px}
+.mc-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;padding:10px 20px;border-top:1px solid var(--rule);font:14px var(--mono);color:var(--mute)}
+.mc-ctl label{display:flex;align-items:center;gap:10px}
+.mc-ctl output{color:var(--ink);min-width:3.2em;font-variant-numeric:tabular-nums}
+.mc-ctl input{accent-color:var(--acc);width:130px;min-height:36px}
+.mc-ctl button{margin-left:auto;background:none;border:1px solid var(--acc);color:var(--acc);font:500 14px var(--mono);min-height:40px;padding:0 16px;cursor:pointer}
+.mc-ctl button:hover{background:var(--acc);color:var(--bg)}
+.mc .n{margin:0;padding:10px 20px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--mute)}
+
+/* ---------- Motion (only when the visitor allows it) ---------- */
+.pitch{position:relative}
+.pitch>*{position:relative}
+.pitch::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background-image:linear-gradient(#36d6c055 1px,transparent 1px),linear-gradient(90deg,#36d6c055 1px,transparent 1px);background-size:44px 44px;-webkit-mask:radial-gradient(220px at var(--x,50%) var(--y,50%),#000,transparent);mask:radial-gradient(220px at var(--x,50%) var(--y,50%),#000,transparent)}
+.motion .pitch:hover::before{opacity:1}
+.motion [data-tab]:not([hidden]){animation:tab .35s ease-out}
+@keyframes tab{from{opacity:0}}
+.motion .panel:not(.mc){transition:border-color .25s}
+.motion .panel:not(.mc):hover{border-color:#3f6f70}
+.motion .play-in s,.motion .play-in .bar{transform-origin:left;animation:growx 1s cubic-bezier(.2,.7,.2,1) both}
+.motion .play-in .w,.motion .play-in .ci{animation:growx .9s .25s cubic-bezier(.2,.7,.2,1) both}
+.motion .play-in .pt,.motion .play-in .lb{animation:tab .5s .75s both}
+.motion .play-in .cells i{animation:tab .3s both;animation-delay:calc(var(--i)*55ms)}
+.motion .play-in rect{animation:tab .25s both;animation-delay:calc(var(--i)*22ms)}
+.motion .wait :is(s,.bar,.w,.ci,.pt,.lb,.cells i,rect){opacity:0}
+@keyframes growx{from{transform:scaleX(0)}}
+html:not(.motion) .tape>div{animation:none}
+html:not(.motion) .tape{overflow-x:auto}
+@media print{.strip,.tape,.mc,.cmd{display:none}.motion .wait *{opacity:1!important}}
+@media(max-width:900px){.cmd{margin-left:auto}.clocks{gap:18px}.clocks span:nth-child(n+4){display:none}}
+@media(max-width:680px){
+.mc-grid{grid-template-columns:minmax(0,1fr)}
+.mc-plot{min-height:260px}
+.mc-side{border-left:0;border-top:1px solid var(--rule)}
+.mc-ctl label{width:100%}
+.mc-ctl input{flex:1;width:auto}
+.mc-ctl button{margin:0;width:100%}
+.clocks span:nth-child(n+3){display:none}
+.cmd .k{display:none}
+}
+@media(max-width:760px){.mc-grid{grid-template-columns:minmax(0,1fr)}.mc-side{border-left:0;border-top:1px solid var(--rule)}}
+@media(max-width:420px){.clocks span:nth-child(n+2){display:none}}
 </style>
 </head>
 <body>
@@ -267,6 +345,7 @@ dl.sk dd{margin-bottom:10px}
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#overview" aria-label="Yash Yadav, home">YASH YADAV</a>
+    <button class="cmd" id="cmd" type="button" aria-label="Open command palette, Control K">Go<span class="k"> Ctrl K</span></button>
     <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" aria-label="Main">
       <a href="#about">About</a>
@@ -278,6 +357,17 @@ dl.sk dd{margin-bottom:10px}
     </nav>
   </div>
 </header>
+
+<div class="strip"><div class="wrap">
+  <div class="clocks"><span>New Delhi<b data-tz="Asia/Kolkata"></b></span><span>Taipei<b data-tz="Asia/Taipei"></b></span><span>London<b data-tz="Europe/London"></b></span><span>New York<b data-tz="America/New_York"></b></span></div>
+  <button type="button" id="motion">Pause motion</button>
+</div></div>
+<div class="tape" role="region" aria-label="Results from my papers and projects" tabindex="0"><div><ul><li>Expiry paper, whole-day variance<b>−2.4%, not significant</b></li><li>Expiry paper, 15:00–15:30 variance<b>+53% [+40.5, +66.7]</b></li><li>Firewall, attacks detected<b>55.9% → 92.1%</b></li><li>Firewall, false positives<b>0% → 1.8%</b></li><li>Emergency vehicle, fused AUPRC<b>0.917</b></li><li>AAD, 1,325 sensitivities<b>4.2× one pricing</b></li><li>AAD calibration, mean z²<b>1.03 [1.00, 1.06]</b></li><li>ECL, PD Gini out of time<b>0.69–0.75</b></li><li>ECL, modelled / provision, USD m<b>154.7 / 1,229.9</b></li></ul><ul aria-hidden="true"><li>Expiry paper, whole-day variance<b>−2.4%, not significant</b></li><li>Expiry paper, 15:00–15:30 variance<b>+53% [+40.5, +66.7]</b></li><li>Firewall, attacks detected<b>55.9% → 92.1%</b></li><li>Firewall, false positives<b>0% → 1.8%</b></li><li>Emergency vehicle, fused AUPRC<b>0.917</b></li><li>AAD, 1,325 sensitivities<b>4.2× one pricing</b></li><li>AAD calibration, mean z²<b>1.03 [1.00, 1.06]</b></li><li>ECL, PD Gini out of time<b>0.69–0.75</b></li><li>ECL, modelled / provision, USD m<b>154.7 / 1,229.9</b></li></ul></div></div>
+<dialog class="pal" id="pal" aria-label="Command palette">
+  <label>&gt;<input type="text" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-label="Command" placeholder="Type a command, e.g. EXPIRY" autocomplete="off" spellcheck="false"></label>
+  <ul id="pal-list" role="listbox" aria-label="Commands"></ul>
+  <p>Arrow keys to move, Enter to go, Esc to close</p>
+</dialog>
 
 <main id="main" tabindex="-1">
 <!-- ============ HOME ============ -->
@@ -305,6 +395,22 @@ dl.sk dd{margin-bottom:10px}
     <div><dt>Accepted Conference Papers</dt><dd>02</dd></div>
     <div><dt>Quantitative Finance Working Paper</dt><dd>01</dd></div>
   </dl>
+  <section class="panel mc" id="mc" aria-label="Live Monte Carlo simulation">
+    <div class="bar-h"><b>Live Monte Carlo: European call, S₀ = 100, r = 5%, T = 1 year</b><span>Simulated in your browser, not market data</span></div>
+    <div class="mc-grid">
+      <div class="mc-plot"><canvas id="mc-paths" role="img" aria-label="Simulated price paths under geometric Brownian motion with the distribution of final prices; paths ending above the strike are teal"></canvas></div>
+      <div class="mc-side">
+        <dl class="mc-read"><dt>Paths</dt><dd id="mc-n">0</dd><dt>Price ± 95% CI</dt><dd id="mc-p" class="hi"></dd><dt>Black–Scholes</dt><dd id="mc-bs"></dd><dt>z-score</dt><dd id="mc-z"></dd><dt>Delta, MC / exact</dt><dd id="mc-d"></dd></dl>
+        <div class="mc-conv"><canvas id="mc-conv" role="img" aria-label="Monte Carlo estimate and its 95 percent confidence band converging to the dashed Black–Scholes price"></canvas></div>
+      </div>
+    </div>
+    <div class="mc-ctl">
+      <label>Strike <input id="mc-k" type="range" min="80" max="120" step="5" value="100"><output id="mc-ko" for="mc-k">100</output></label>
+      <label>Volatility <input id="mc-v" type="range" min="10" max="50" step="5" value="20"><output id="mc-vo" for="mc-v">20%</output></label>
+      <button type="button" id="mc-run">Run again</button>
+    </div>
+    <p class="n">Plain Monte Carlo with a pathwise delta, up to 50,000 paths; the first 140 are drawn. A small demo of the method behind my <a href="#aad-greeks">Monte Carlo Greeks project</a>.</p>
+  </section>
   </div></div>
 
   <!-- Research interests -->
@@ -827,6 +933,204 @@ dl.sk dd{margin-bottom:10px}
   };
   window.addEventListener("hashchange", route);
   route();
+}
+</script>
+<script>
+/* ============ Desk layer: motion, clocks, command palette, live Monte Carlo ============ */
+{
+  const root = document.documentElement;
+  const $ = (q) => document.querySelector(q);
+
+  /* Motion: follows the system setting until the visitor chooses. */
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let saved = null;
+  try { saved = localStorage.getItem("motion"); } catch (e) { /* storage blocked */ }
+  let motion = saved ? saved === "on" : !reduce.matches;
+  const motionBtn = $("#motion");
+  const onMotion = [];
+  const setMotion = (v) => {
+    motion = v;
+    root.classList.toggle("motion", v);
+    motionBtn.textContent = v ? "Pause motion" : "Play motion";
+    onMotion.forEach(f => f());
+  };
+  motionBtn.addEventListener("click", () => {
+    setMotion(!motion);
+    try { localStorage.setItem("motion", motion ? "on" : "off"); } catch (e) { /* storage blocked */ }
+  });
+  setMotion(motion);
+
+  /* World clocks */
+  const clocks = [...document.querySelectorAll("[data-tz]")].map(el => [el, new Intl.DateTimeFormat("en-GB", { timeZone: el.dataset.tz, hour: "2-digit", minute: "2-digit" })]);
+  const tick = () => clocks.forEach(([el, f]) => { el.textContent = f.format(new Date()); });
+  tick();
+  setInterval(tick, 5000);
+
+  /* Charts draw in when first seen */
+  document.querySelectorAll(".cells i").forEach((el, i) => el.style.setProperty("--i", i));
+  document.querySelectorAll("#hess rect").forEach(r => r.style.setProperty("--i", Math.round(r.getAttribute("y") / 10)));
+  if ("IntersectionObserver" in window) {
+    const seen = new IntersectionObserver((es) => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.replace("wait", "play-in");
+      seen.unobserve(e.target);
+    }), { threshold: 0.2 });
+    document.querySelectorAll(".inst,.f1,.tri").forEach(el => { el.classList.add("wait"); seen.observe(el); });
+  }
+
+  /* Hero grid lights up around the pointer */
+  const pitch = $(".pitch");
+  pitch.addEventListener("pointermove", (e) => {
+    const b = pitch.getBoundingClientRect();
+    pitch.style.setProperty("--x", e.clientX - b.left + "px");
+    pitch.style.setProperty("--y", e.clientY - b.top + "px");
+  });
+
+  /* Command palette */
+  const CMDS = [
+    ["HOME", "Home", "#overview"], ["ABOUT", "About", "#about"], ["RES", "Research", "#research"],
+    ["EXPIRY", "Paper: expiry-day volatility", "#options-expiry"], ["FIREWALL", "Paper: prompt-injection firewall", "#prompt-firewall"],
+    ["EVD", "Paper: emergency vehicle detection", "#emergency-vehicle"], ["PROJ", "Projects", "#projects"],
+    ["ECL", "Project: expected credit loss engine", "#ecl-engine"], ["GREEKS", "Project: Monte Carlo Greeks", "#aad-greeks"],
+    ["SIM", "Run the live Monte Carlo again", "sim"], ["EXP", "Experience: EY", "#experience"],
+    ["CV", "Download CV (PDF)", "assets/Yash_Yadav_CV.pdf"], ["GIT", "GitHub profile", "https://github.com/Coderyash05"],
+    ["LINK", "LinkedIn profile", "https://linkedin.com/in/yash-yadav-tech"], ["MAIL", "Email and contact", "#contact"]
+  ];
+  const pal = $("#pal"), inp = $("#pal input"), list = $("#pal ul");
+  let hits = CMDS, at = 0;
+  const paint = () => {
+    list.innerHTML = hits.map((c, i) => `<li role="option" id="c${i}" aria-selected="${i === at}" data-i="${i}"><span>${c[1]}</span><code>${c[0]}</code></li>`).join("") || "<li>No matching command</li>";
+    if (hits.length) inp.setAttribute("aria-activedescendant", "c" + at); else inp.removeAttribute("aria-activedescendant");
+    const s = list.querySelector("[aria-selected=true]");
+    if (s) s.scrollIntoView({ block: "nearest" });
+  };
+  const openPal = () => { if (pal.open) return; inp.value = ""; hits = CMDS; at = 0; pal.showModal(); paint(); inp.focus(); };
+  const runCmd = (c) => {
+    pal.close();
+    if (c[2] === "sim") { location.hash = "overview"; setTimeout(() => { $("#mc").scrollIntoView({ block: "center" }); mcReset(); }, 60); }
+    else location.href = c[2];
+  };
+  $("#cmd").addEventListener("click", openPal);
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase();
+    const rank = (c) => c[0].toLowerCase() === q ? 0 : c[0].toLowerCase().startsWith(q) ? 1 : 2;
+    hits = CMDS.filter(c => (c[0] + " " + c[1]).toLowerCase().includes(q)).sort((a, b) => rank(a) - rank(b));
+    at = 0; paint();
+  });
+  inp.addEventListener("keydown", (e) => {
+    if (!hits.length) return;
+    if (e.key === "ArrowDown") at = (at + 1) % hits.length;
+    else if (e.key === "ArrowUp") at = (at + hits.length - 1) % hits.length;
+    else if (e.key === "Enter") { e.preventDefault(); runCmd(hits[at]); return; }
+    else return;
+    e.preventDefault(); paint();
+  });
+  list.addEventListener("click", (e) => { const li = e.target.closest("[data-i]"); if (li) runCmd(hits[+li.dataset.i]); });
+  pal.addEventListener("click", (e) => { if (e.target === pal) pal.close(); });
+  document.addEventListener("keydown", (e) => {
+    const typing = /INPUT|TEXTAREA|SELECT/.test(e.target.tagName);
+    if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) { e.preventDefault(); openPal(); }
+  });
+
+  /* Live Monte Carlo: European call under risk-neutral GBM, exact log-steps.
+     Price: discounted payoff mean. Delta: pathwise estimator. Both checked against Black–Scholes. */
+  const S0 = 100, R = 0.05, T = 1, STEPS = 60, MAX = 50000, SHOWN = 140, BATCH = 150;
+  const erf = (x) => { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x < 0 ? -y : y; };
+  const cdf = (x) => 0.5 * (1 + erf(x / Math.SQRT2));
+  const cPaths = $("#mc-paths"), cConv = $("#mc-conv"), inK = $("#mc-k"), inV = $("#mc-v");
+  let seed = 20260401, K, V, bs, dl, n, sum, sum2, dsum, paths, bins, conv, raf = 0, spare = null, visible = true, hover = null;
+  const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const gauss = () => { if (spare !== null) { const s = spare; spare = null; return s; } const r = Math.sqrt(-2 * Math.log(1 - rnd())), a = 2 * Math.PI * rnd(); spare = r * Math.sin(a); return r * Math.cos(a); };
+  const lo = () => S0 * Math.exp(-2.6 * V), hi = () => S0 * Math.exp(2.6 * V);
+  const simulate = () => {
+    const dt = T / STEPS, mu = (R - V * V / 2) * dt, sd = V * Math.sqrt(dt), D = Math.exp(-R * T);
+    for (let b = 0; b < BATCH && n < MAX; b++) {
+      let x = 0;
+      const keep = n < SHOWN ? [S0] : null;
+      for (let i = 0; i < STEPS; i++) { x += mu + sd * gauss(); if (keep) keep.push(S0 * Math.exp(x)); }
+      const s = S0 * Math.exp(x), p = D * Math.max(s - K, 0);
+      n++; sum += p; sum2 += p * p; if (s > K) dsum += D * s / S0;
+      const k = Math.floor((s - lo()) / (hi() - lo()) * bins.length);
+      if (k >= 0 && k < bins.length) bins[k]++;
+      if (keep) paths.push(keep);
+    }
+    conv.push([n, sum / n, stderr()]);
+  };
+  const stderr = () => n > 1 ? Math.sqrt(Math.max(sum2 / n - (sum / n) ** 2, 0) / (n - 1)) : 0;
+  const fit = (c) => {
+    const d = Math.min(devicePixelRatio || 1, 2), w = c.clientWidth, h = c.clientHeight;
+    if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+    const g = c.getContext("2d");
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); g.font = "13px 'JetBrains Mono',monospace";
+    return [g, w, h];
+  };
+  const C = { acc: "#36d6c0", acc2: "#a3e6a1", ink: "#e8edf2", mute: "#91a0ae", rule: "#263440" };
+  const line = (g, a, b, c, d, col, dash) => { g.strokeStyle = col; g.lineWidth = 1; g.setLineDash(dash || []); g.beginPath(); g.moveTo(a, b); g.lineTo(c, d); g.stroke(); g.setLineDash([]); };
+  const draw = () => {
+    let [g, w, h] = fit(cPaths);
+    if (!w) return;
+    const L = 44, RT = Math.max(84, w * 0.17), B = 30, TP = 14, pw = w - L - RT, ph = h - B - TP;
+    const X = (i) => L + pw * i / STEPS, Y = (s) => TP + ph * (1 - (s - lo()) / (hi() - lo()));
+    const st = [10, 20, 25, 50, 100].find(q => (hi() - lo()) / q <= 7) || 100;
+    g.textAlign = "right"; g.textBaseline = "middle";
+    for (let s = Math.ceil(lo() / st) * st; s <= hi(); s += st) { line(g, L, Y(s), w - 10, Y(s), C.rule); g.fillStyle = C.mute; g.fillText(s, L - 8, Y(s)); }
+    g.textAlign = "center"; g.textBaseline = "top"; g.fillStyle = C.mute;
+    for (let m = 0; m <= 12; m += 3) g.fillText(m + "m", X(STEPS * m / 12), h - B + 9);
+    g.save(); g.beginPath(); g.rect(L, TP, pw, ph); g.clip(); g.lineWidth = 1;
+    paths.forEach(p => { g.strokeStyle = p[STEPS] > K ? "rgba(54,214,192,.34)" : "rgba(145,160,174,.22)"; g.beginPath(); p.forEach((s, i) => i ? g.lineTo(X(i), Y(s)) : g.moveTo(X(i), Y(s))); g.stroke(); });
+    g.restore();
+    const top = Math.max(...bins, 1), bh = ph / bins.length;
+    bins.forEach((v, i) => { const s = lo() + (i + 0.5) / bins.length * (hi() - lo()); g.fillStyle = s > K ? C.acc : "#5d6f7e"; g.fillRect(L + pw + 8, Y(s) - bh / 2 + 0.5, (RT - 22) * v / top, Math.max(bh - 1, 1)); });
+    line(g, L, Y(K), w - 10, Y(K), C.acc2, [5, 4]);
+    g.textAlign = "left"; g.textBaseline = "bottom"; g.fillStyle = C.acc2; g.fillText("strike " + K, L + 6, Y(K) - 4);
+    if (hover && hover[0] > L && hover[0] < L + pw && hover[1] > TP && hover[1] < TP + ph) {
+      line(g, hover[0], TP, hover[0], TP + ph, C.mute, [2, 3]); line(g, L, hover[1], L + pw, hover[1], C.mute, [2, 3]);
+      const t = ((hover[0] - L) / pw * 12).toFixed(1) + "m  S=" + (lo() + (1 - (hover[1] - TP) / ph) * (hi() - lo())).toFixed(1), right = hover[0] > L + pw / 2;
+      g.textAlign = right ? "right" : "left"; g.fillStyle = C.ink; g.fillText(t, hover[0] + (right ? -8 : 8), Math.max(hover[1] - 6, 30));
+    }
+    [g, w, h] = fit(cConv);
+    const cl = 14, cw = w - 28, ct = 32, chh = h - ct - 28, sd = Math.sqrt(Math.max(sum2 / Math.max(n, 1) - (sum / Math.max(n, 1)) ** 2, 1e-9)), rg = 4 * sd / Math.sqrt(1000);
+    const x = (k) => cl + cw * Math.log(k / BATCH) / Math.log(MAX / BATCH), y = (p) => ct + chh * (0.5 - (p - bs) / (2 * rg));
+    g.fillStyle = C.mute; g.textAlign = "left"; g.textBaseline = "top"; g.fillText("Estimate ± 95% CI vs paths", cl, 10);
+    g.textBaseline = "bottom"; g.fillText("150", cl, h - 6); g.textAlign = "right"; g.fillText("50,000 (log)", w - 14, h - 6);
+    g.save(); g.beginPath(); g.rect(cl, ct, cw, chh); g.clip();
+    if (conv.length > 1) {
+      g.fillStyle = "rgba(54,214,192,.2)"; g.beginPath();
+      conv.forEach((c, i) => g[i ? "lineTo" : "moveTo"](x(c[0]), y(c[1] + 1.96 * c[2])));
+      [...conv].reverse().forEach(c => g.lineTo(x(c[0]), y(c[1] - 1.96 * c[2])));
+      g.fill(); g.strokeStyle = C.acc; g.lineWidth = 1.5; g.beginPath();
+      conv.forEach((c, i) => g[i ? "lineTo" : "moveTo"](x(c[0]), y(c[1]))); g.stroke();
+    }
+    g.restore();
+    line(g, cl, y(bs), w - 14, y(bs), C.acc2, [5, 4]);
+    $("#mc-n").textContent = n.toLocaleString("en-US");
+    $("#mc-p").textContent = (sum / n).toFixed(4) + " ± " + (1.96 * stderr()).toFixed(4);
+    $("#mc-bs").textContent = bs.toFixed(4);
+    $("#mc-d").textContent = (dsum / n).toFixed(4) + " / " + dl.toFixed(4);
+    const z = stderr() > 0 ? (sum / n - bs) / stderr() : 0;
+    $("#mc-z").textContent = (z < 0 ? "−" : "+") + Math.abs(z).toFixed(2);
+  };
+  const frame = () => { raf = 0; if (n < MAX) simulate(); draw(); go(); };
+  const go = () => { if (!raf && motion && visible && n < MAX && !document.hidden) raf = requestAnimationFrame(frame); };
+  const mcReset = () => {
+    K = +inK.value; V = +inV.value / 100; $("#mc-ko").textContent = K; $("#mc-vo").textContent = inV.value + "%";
+    const d1 = (Math.log(S0 / K) + (R + V * V / 2) * T) / (V * Math.sqrt(T));
+    dl = cdf(d1); bs = S0 * dl - K * Math.exp(-R * T) * cdf(d1 - V * Math.sqrt(T));
+    n = sum = sum2 = dsum = 0; paths = []; bins = new Array(46).fill(0); conv = []; spare = null;
+    if (!motion) while (n < MAX) simulate(); else simulate();
+    draw(); go();
+  };
+  inK.addEventListener("input", mcReset);
+  inV.addEventListener("input", mcReset);
+  $("#mc-run").addEventListener("click", mcReset);
+  cPaths.addEventListener("pointermove", (e) => { const b = cPaths.getBoundingClientRect(); hover = [e.clientX - b.left, e.clientY - b.top]; if (!raf) draw(); });
+  cPaths.addEventListener("pointerleave", () => { hover = null; if (!raf) draw(); });
+  mcReset();
+  onMotion.push(go);
+  document.addEventListener("visibilitychange", go);
+  if ("IntersectionObserver" in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; go(); }).observe($("#mc"));
+  if ("ResizeObserver" in window) { const mcRo = new ResizeObserver(() => { if (!raf) draw(); }); mcRo.observe(cPaths); mcRo.observe(cConv); }
+  if (document.fonts) document.fonts.ready.then(() => { if (!raf) draw(); });
 }
 </script>
 </body>
