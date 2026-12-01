@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Yadav · Researcher</title>
+<meta name="description" content="Yash Yadav: Computer Science undergraduate with research experience in Artificial Intelligence and Machine Learning, and a deep interest in Quantitative Finance.">
+<meta name="theme-color" content="#0b1117">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{color-scheme:dark;--bg:#0b1117;--panel:#111b24;--raise:#17232e;--ink:#e8edf2;--mute:#91a0ae;--rule:#263440;--acc:#36d6c0;--acct:#36d6c0;--acc2:#a3e6a1;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--gut:max(3.2vw,16px)}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--sans);font-weight:600;line-height:1.15;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.1vw,54px)}
+h2{font-size:clamp(25px,2.6vw,32px)}
+h3{font-size:20px;letter-spacing:-.012em;line-height:1.3}
+p{margin:0 0 1em}
+img{max-width:100%}
+a{color:inherit;text-decoration-color:var(--acc);text-decoration-thickness:1px;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto}
+.band{padding:clamp(22px,2.4vw,34px) var(--gut)}
+.mute{color:var(--mute)}
+.lede{font-size:18px;max-width:64ch}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:var(--bg);padding:10px 16px;z-index:9}
+.skip:focus{left:8px}
+.skip+.top+main:focus{outline:none}
+[hidden]{display:none!important}
+
+/* ---------- Navigation ---------- */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding:0 var(--gut)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:24px}
+.brand{font:600 16px/1 var(--mono);letter-spacing:.04em;text-decoration:none;white-space:nowrap;padding:14px 0}
+.top nav{display:flex;align-items:center}
+.top nav a{display:inline-flex;align-items:center;min-height:60px;padding:0 15px;font-size:14.5px;font-weight:500;color:var(--mute);text-decoration:none;white-space:nowrap;transition:color .15s,background .15s}
+.top nav a:not(.cv):hover{color:var(--ink);background:var(--panel)}
+.top nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--acc)}
+.top nav .cv{min-height:40px;margin-left:12px;border:1px solid var(--acc);color:var(--acc)}
+.top nav .cv:hover{background:var(--acc);color:var(--bg)}
+.menu{display:none;min-height:44px;padding:0 14px;background:none;border:1px solid var(--rule);color:var(--ink);font:500 14px var(--mono);cursor:pointer}
+
+/* ---------- Terminal panels ---------- */
+.panel{background:var(--panel);border:1px solid var(--rule);display:flex;flex-direction:column}
+.bar-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 16px;padding:9px 20px;border-bottom:1px solid var(--rule);background:var(--raise);font:500 13px/1.5 var(--mono);color:var(--mute)}
+.bar-h b{font-weight:500;color:var(--ink)}
+.body{padding:26px 24px;flex:1;display:flex;flex-direction:column;align-items:flex-start}
+.body>*{max-width:100%}
+.status{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+.status::before{content:"";width:8px;height:8px;border:1.5px solid var(--acc2);flex:none}
+.status.ok::before{background:var(--acc2)}
+.go{display:inline-block;padding:9px 0;font-weight:500;color:var(--acc);text-decoration:none}
+.go:hover{text-decoration:underline}
+.go::after{content:"\2192";display:inline-block;margin-left:8px;transition:transform .2s}
+.go:hover::after{transform:translateX(4px)}
+.go.dl::after{content:"\2193"}
+.go.dl:hover::after{transform:translateY(2px)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 24px;margin-bottom:18px}
+
+/* ---------- Home: hero ---------- */
+.desk{padding-top:clamp(16px,2vw,28px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);border:1px solid var(--rule)}
+.pitch{padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;justify-content:center;background-color:var(--panel);background-image:linear-gradient(#17232e 1px,transparent 1px),linear-gradient(90deg,#17232e 1px,transparent 1px);background-size:44px 44px}
+.eyebrow{font:500 13px/1.5 var(--mono);letter-spacing:.03em;text-transform:uppercase;color:var(--acc);margin:0 0 20px}
+.intro{font-size:18px;color:#b6c2cd;max-width:60ch;margin:24px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--acc);color:var(--bg);font-weight:600;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--acc2)}
+.portrait{margin:0;border-left:1px solid var(--rule);background:var(--panel);display:flex;flex-direction:column}
+.frame{position:relative;aspect-ratio:4/5;flex:1;overflow:hidden}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.portrait figcaption{font:13px/1.5 var(--mono);color:var(--mute);padding:11px 20px;border-top:1px solid var(--rule);background:var(--raise)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid var(--rule);border-top:0;background:var(--panel)}
+.metrics div{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:center;gap:18px;padding:22px 24px}
+.metrics div+div{border-left:1px solid var(--rule)}
+.metrics dd{margin:0;flex:none;font:500 44px/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--acc)}
+.metrics dt{font-size:15px;line-height:1.35;color:var(--mute);max-width:18ch}
+
+/* ---------- Home: sections ---------- */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.works{list-style:none;margin:0;padding:0}
+.works .wide{grid-column:1/-1}
+.wide .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);flex:1}
+.wide .split>.inst{border-top:0;border-left:1px solid var(--rule)}
+.body h3{font-size:clamp(20px,1.8vw,24px);margin-bottom:12px}
+.body h3 a{text-decoration-color:transparent}
+.body h3 a:hover{text-decoration-color:var(--acc)}
+.body p{color:var(--mute);max-width:60ch}
+.body .basis{font:14px/1.5 var(--mono);color:var(--ink);margin:auto 0 0}
+.body .go{margin-top:auto}
+.ask{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
+.firm{font-size:clamp(30px,3.2vw,42px)!important;font-weight:600;line-height:1.1;letter-spacing:-.025em;color:var(--ink)!important;margin:0 0 22px}
+.firm small{font:500 15px var(--mono);letter-spacing:0;color:var(--mute);margin-left:8px;white-space:nowrap}
+.when{font:14px/1.5 var(--mono)}
+
+/* ---------- Instruments: small charts of actual findings ---------- */
+.inst{margin:0;padding:22px 24px;border-top:1px solid var(--rule);display:flex;flex-direction:column;justify-content:center}
+.inst .t{font-size:15px;font-weight:500;line-height:1.4;margin:0;color:var(--ink)}
+.inst .n{font-size:13.5px;line-height:1.45;color:var(--mute);margin:16px 0 0}
+.inst .u{font:13px/1.5 var(--mono);color:var(--mute)}
+.ax{position:relative;height:104px;margin:16px 14px 30px;border-bottom:1px solid #3b4c5a}
+.ax.tall{height:140px}
+.ax .k{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule)}
+.ax .k.ref{border-left:1px dashed var(--mute)}
+.ax .k::after{content:attr(data-v);position:absolute;bottom:-25px;left:0;transform:translateX(-50%);font:13px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.ax .w{position:absolute;top:62%;height:2px;margin-top:-1px;background:var(--ink)}
+.ax .w::before,.ax .w::after{content:"";position:absolute;top:-6px;height:14px;width:2px;background:var(--ink)}
+.ax .w::before{left:0}
+.ax .w::after{right:0}
+.ax .pt{position:absolute;top:62%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--acc);border:2px solid var(--panel)}
+.ax .lb{position:absolute;top:8%;transform:translateX(-50%);white-space:nowrap;font:13px/1.45 var(--mono);color:var(--ink);background:var(--panel);padding:0 6px;text-align:center}
+.rows{display:grid;gap:14px;margin-top:16px}
+.rows div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:14.5px;color:var(--mute)}
+.rows b{font:500 14.5px var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.rows i{grid-column:1/-1;height:10px;background:var(--raise)}
+.rows s{display:block;height:100%;background:var(--acc);border-radius:0 3px 3px 0}
+.rows s.k{background:#8295a5}
+.cells{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;margin:18px 0 12px}
+.cells i{height:40px;background:var(--acc)}
+.cells i.b{background:#1f6f6b}
+.cells i.c{background:none;border:1px solid var(--mute)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;padding:0;margin:0;font:13px/1.5 var(--mono);color:var(--mute)}
+.key i{display:inline-block;width:10px;height:10px;margin-right:8px;background:var(--acc)}
+.key i.b{background:#1f6f6b}
+.key i.c{background:none;border:1px solid var(--mute)}
+
+/* ---------- Detail pages ---------- */
+figure{margin:0}
+.f1{border:1px solid var(--rule);background:var(--panel);padding:24px clamp(16px,3vw,32px) 20px;display:flex;flex-direction:column}
+.paper>div>.f1{margin:8px 0 28px}
+.cap{font-size:15px;color:var(--mute);margin:0 0 8px}
+.cap b{color:var(--ink)}
+.big{font:500 clamp(40px,5vw,56px)/1.2 var(--mono);letter-spacing:-.05em;color:var(--acct)}
+.plot{position:relative;height:130px;margin:12px 0 40px}
+.grid{position:absolute;inset:0}
+.grid span{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule)}
+.grid span::after{font-family:var(--mono);content:attr(data-v);position:absolute;bottom:-26px;left:0;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.grid span:first-child::after{transform:none}
+.grid span:last-child::after{transform:translateX(-100%)}
+.bar{position:absolute;left:0;top:47%;height:14px;background:var(--acc)}
+.ci{position:absolute;top:calc(47% + 6px);height:2px;background:var(--ink)}
+.ci::before,.ci::after{content:"";position:absolute;top:-12px;height:26px;width:2px;background:var(--ink)}
+.ci::before{left:0}
+.ci::after{right:0}
+.lab{font-family:var(--mono);position:absolute;font-size:13px;white-space:nowrap}
+.note{font-size:14px;color:var(--mute);margin:0}
+.paper .note{max-width:none}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:32px}
+.cols h3{font-size:22px;margin-bottom:8px}
+.cols p{font-size:15.5px;color:var(--mute);margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.list{list-style:none;padding:0;margin:20px 0 0;border-top:1px solid #3b4c5a}
+.list li{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline}
+.list .t{font-weight:600}
+.list .s{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.pill{font-size:13px;font-weight:600;white-space:nowrap;padding:2px 10px;border:1px solid currentColor;border-radius:2px;color:var(--acct)}
+.pill.wp{color:var(--mute)}
+dl.sk{margin:20px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 20px;border-top:1px solid #3b4c5a;padding-top:14px}
+dl.sk dt{font-weight:600}
+dl.sk dd{margin:0;color:var(--mute);font-size:15.5px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.jump a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--rule);text-decoration:none;font-weight:500;font-size:15px;transition:border-color .2s}
+.jump a:hover{border-color:var(--acc)}
+.paper{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.meta{font-family:var(--mono);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13.5px;color:var(--mute);margin-bottom:14px}
+.paper h2{margin-bottom:12px}
+.authors{color:var(--mute);margin-bottom:24px}
+.paper h3.q{font:600 14.5px/1.2 var(--sans);letter-spacing:0;color:var(--acct);margin:24px 0 6px}
+.paper p{max-width:66ch}
+.side{display:flex;flex-direction:column;gap:22px}
+.video{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--rule);color:var(--ink);overflow:hidden}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;padding:16px}
+.play{width:56px;height:56px;border-radius:50%;border:1px solid var(--acc);display:grid;place-items:center}
+.play::after{content:"";margin-left:4px;border-left:16px solid var(--acc);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.ph b{font:500 22px/1.2 var(--sans)}
+.ph span{font-size:14px;color:var(--mute)}
+.kv{margin:0;border-top:1px solid #3b4c5a}
+.kv div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:10px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.kv dt{color:var(--mute)}
+.kv dd{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums;margin:0;font-weight:600;text-align:right}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{color:var(--mute);font:13px/1.6 var(--mono);padding:3px 10px;border:1px solid var(--rule)}
+.eq{border:1px solid var(--rule);background:var(--panel);padding:14px 16px;overflow-x:auto;font-size:17px}
+.eq math{font-size:19px}
+.eq small{display:block;font-size:13.5px;color:var(--mute);margin-top:6px}
+.eq code{font-size:14px;overflow-wrap:anywhere;display:block}
+.links{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600}
+.hbars{display:grid;gap:14px;margin-top:6px}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
+.hb i{grid-column:1/-1;display:block;height:10px;background:var(--raise)}
+.hb i s{display:block;height:100%;background:var(--acc);text-decoration:none}
+.hb i s.k{background:#8295a5}
+.hb b{font-family:var(--mono);white-space:nowrap}
+.tri{border:1px solid var(--rule);background:var(--panel);padding:16px}
+.tri svg{display:block;width:100%;height:auto;max-height:360px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px}
+
+.bar{background:#1f6f6b}
+.kv dt{overflow-wrap:anywhere}
+.cap{max-width:none}
+article.band{padding-block:0 18px}
+article.band>.paper{background:var(--panel);border:1px solid var(--rule);padding:clamp(20px,3vw,44px)}
+article.band .f1,article.band .tri,article.band .eq,article.band .video{background:var(--bg)}
+article.band .hb i{background:var(--panel)}
+
+/* ---------- Footer ---------- */
+.foot{background:var(--panel);border-top:1px solid var(--rule);margin-top:20px;padding:clamp(36px,4vw,60px) var(--gut) 24px}
+.foot .cols2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px)}
+.foot h2{max-width:24ch}
+.foot ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.foot li{border-bottom:1px solid var(--rule)}
+.foot li a{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:11px 0;font-weight:500;text-decoration:none}
+.foot li a:hover{color:var(--acc)}
+.foot li span{font:14px/1.7 var(--mono);color:var(--mute)}
+.foot .end{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;margin-top:40px;font:13px/1.5 var(--mono);color:var(--mute)}
+
+/* ---------- Tablet ---------- */
+@media(max-width:900px){
+.menu{display:inline-block}
+.top nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--panel);border-bottom:1px solid var(--rule);padding:4px var(--gut) 20px;flex-direction:column;align-items:stretch;max-height:calc(100dvh - 61px);overflow-y:auto}
+.top nav.open{display:flex}
+.top nav a{min-height:50px;font-size:16px;padding:0;border-bottom:1px solid var(--rule)}
+.top nav .cv{min-height:48px;margin:18px 0 0;justify-content:center}
+.hero{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.pitch{padding:28px 24px}
+.intro{font-size:16.5px}
+.metrics div{padding:18px 16px;gap:12px}
+.metrics dd{font-size:34px}
+.metrics dt{font-size:14px}
+.paper,.two,.paper.band>.wrap{grid-template-columns:minmax(0,1fr)}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* ---------- Mobile ---------- */
+@media(max-width:680px){
+.hero,.duo,.wide .split,.ask,.foot .cols2,.cols{grid-template-columns:minmax(0,1fr)!important}
+.wide .split>.inst{border-left:0;border-top:1px solid var(--rule)}
+.pitch{padding:28px 18px}
+.portrait{border-left:0;border-top:1px solid var(--rule)}
+.body,.inst{padding:22px 18px}
+.bar-h{padding:9px 18px}
+.metrics{grid-template-columns:minmax(0,1fr)}
+.metrics div+div{border-left:0;border-top:1px solid var(--rule)}
+.metrics dt{max-width:none;font-size:15px}
+.list li{grid-template-columns:minmax(0,1fr)}
+.list .pill{justify-self:start}
+dl.sk{grid-template-columns:minmax(0,1fr);gap:2px}
+dl.sk dd{margin-bottom:10px}
+.plot .lab{left:0!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#overview" aria-label="Yash Yadav, home">YASH YADAV</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+      <a class="cv" href="assets/Yash_Yadav_CV.pdf" download>Download CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+<!-- ============ HOME ============ -->
+<section data-tab="overview" id="overview">
+
+  <!-- Hero and research at a glance -->
+  <div class="band desk"><div class="wrap">
+  <div class="hero">
+    <div class="pitch">
+      <p class="eyebrow">Computer Science Undergraduate · Researcher</p>
+      <h1>Building at the intersection of AI, machine learning and quantitative finance.</h1>
+      <p class="intro">I’m Yash Yadav, a fourth-year B.Tech Computer Science undergraduate at Bennett University. My research experience spans artificial intelligence and machine learning, while my growing research interests focus on quantitative finance, financial econometrics and computational methods.</p>
+      <div class="ctas"><a class="btn" href="#research">Explore Research</a><a class="go dl" href="assets/Yash_Yadav_CV.pdf" download>Download CV</a></div>
+    </div>
+    <figure class="portrait">
+      <div class="frame">
+        <!-- Profile photo: replace assets/profile.jpg (4:5 portrait) to change it. -->
+        <img src="assets/profile.jpg" width="1003" height="1254" alt="Portrait of Yash Yadav in a dark suit and white shirt">
+      </div>
+      <figcaption>Yash Yadav · Researcher</figcaption>
+    </figure>
+  </div>
+  <dl class="metrics" aria-label="Research at a glance">
+    <div><dt>Research Papers</dt><dd>03</dd></div>
+    <div><dt>Accepted Conference Papers</dt><dd>02</dd></div>
+    <div><dt>Quantitative Finance Working Paper</dt><dd>01</dd></div>
+  </dl>
+  </div></div>
+
+  <!-- Research interests -->
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Research interests</h2></div>
+    <div class="duo">
+      <article class="panel">
+        <div class="bar-h"><b>Research experience</b></div>
+        <div class="body">
+          <h3>AI &amp; Machine Learning</h3>
+          <p>Research experience in machine learning, multimodal learning, LLM security, model robustness and intelligent systems.</p>
+          <p class="basis">Two accepted conference papers</p>
+        </div>
+      </article>
+      <article class="panel">
+        <div class="bar-h"><b>Developing direction</b></div>
+        <div class="body">
+          <h3>Quantitative Finance</h3>
+          <p>Developing research interests in financial econometrics, derivatives pricing, quantitative modelling, credit risk and computational finance.</p>
+          <p class="basis">One working paper and two projects</p>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- Selected research -->
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Selected research</h2><a class="go" href="#research">All research</a></div>
+    <ul class="works duo">
+      <li class="panel wide">
+        <div class="bar-h"><b>Quantitative Finance</b><span class="status">Working Paper</span></div>
+        <div class="split">
+          <div class="body">
+            <h3><a href="#options-expiry">Expiry-Day Volatility and the Settlement Window: Evidence from India’s Index-Option Calendar Changes</a></h3>
+            <p>Investigates whether index-option expiry changes increase full-day volatility or concentrate volatility around the settlement window.</p>
+            <a class="go" href="#options-expiry" aria-label="View Research: Expiry-Day Volatility and the Settlement Window">View Research</a>
+          </div>
+          <figure class="inst">
+            <p class="t">Change in variance on weekly expiry days, with 95% confidence intervals</p>
+            <div class="ax tall" role="img" aria-label="Whole day: minus 2.4 percent, interval minus 8.4 to plus 4.0. Settlement window 15:00 to 15:30: plus 53 percent, interval plus 40.5 to plus 66.7">
+              <span class="k" style="left:0" data-v="−20%"></span><span class="k ref" style="left:20%" data-v="0%"></span><span class="k" style="left:60%" data-v="+40%"></span><span class="k" style="left:100%" data-v="+80%"></span>
+              <span class="w" style="left:11.6%;width:12.4%;top:28%"></span><span class="pt" style="left:17.6%;top:28%"></span><span class="lb" style="left:27%;top:20%;transform:none">Whole day −2.4%</span>
+              <span class="w" style="left:60.5%;width:26.2%;top:72%"></span><span class="pt" style="left:73%;top:72%"></span><span class="lb" style="left:73%;top:44%">15:00–15:30 +53%</span>
+            </div>
+            <p class="n">Whole day: daily range, 2014–2026. Window: one-minute data, 2021–2026. Window estimates are +20% to +30% under stricter specifications.</p>
+          </figure>
+        </div>
+      </li>
+      <li class="panel">
+        <div class="bar-h"><b>Artificial Intelligence</b><span class="status ok">Accepted Conference Paper</span></div>
+        <div class="body">
+          <h3><a href="#prompt-firewall">Self-Learning Multi-Layer Firewall for Prompt Injection Defense in Large Language Models</a></h3>
+          <p>A multi-layer framework for detecting prompt injection attacks using rule-based filtering, semantic similarity and adaptive attack memory.</p>
+          <a class="go" href="#prompt-firewall" aria-label="View Research: Self-Learning Multi-Layer Firewall">View Research</a>
+        </div>
+        <figure class="inst">
+          <p class="t">Attacks detected on the same held-out prompts</p>
+          <div class="rows">
+            <div><span>Before learning</span><b>55.9%</b><i><s class="k" style="width:55.9%"></s></i></div>
+            <div><span>After autonomous learning</span><b>92.1%</b><i><s style="width:92.1%"></s></i></div>
+          </div>
+          <p class="n">Mean of five splits. False positives rise from 0% to 1.8%.</p>
+        </figure>
+      </li>
+      <li class="panel">
+        <div class="bar-h"><b>Machine Learning</b><span class="status ok">Accepted Conference Paper</span></div>
+        <div class="body">
+          <h3><a href="#emergency-vehicle">Robust Emergency Vehicle Detection with Audio-Visual Late Fusion: A Benchmark and Diagnosis</a></h3>
+          <p>Studies multimodal emergency vehicle detection using audio-visual fusion, with emphasis on robustness and performance under corrupted modalities.</p>
+          <a class="go" href="#emergency-vehicle" aria-label="View Research: Robust Emergency Vehicle Detection">View Research</a>
+        </div>
+        <figure class="inst">
+          <p class="t">Detection quality (AUPRC) on composite image and sound pairs</p>
+          <div class="rows">
+            <div><span>Audio only</span><b>0.786</b><i><s class="k" style="width:78.6%"></s></i></div>
+            <div><span>Vision only</span><b>0.853</b><i><s class="k" style="width:85.3%"></s></i></div>
+            <div><span>Fused, fixed noisy-OR rule</span><b>0.917</b><i><s style="width:91.7%"></s></i></div>
+          </div>
+        </figure>
+      </li>
+    </ul>
+  </div></section>
+
+  <!-- Industry experience -->
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Industry Experience</h2></div>
+    <article class="panel wide">
+      <div class="split ask">
+        <div class="body">
+          <p class="firm">Ernst &amp; Young <small>EY</small></p>
+          <h3>AI/ML Intern</h3>
+          <p class="when">Tax, TTT Consulting · September–November 2026</p>
+          <p>Worked on an AI-driven tax litigation research assistant involving knowledge graphs, GraphRAG, semantic retrieval and agentic workflows.</p>
+          <a class="go" href="#ey">View experience</a>
+        </div>
+        <figure class="inst">
+          <p class="t">Where the correct case ranked, across 16 tax-litigation test queries</p>
+          <div class="cells" role="img" aria-label="16 queries: correct case ranked first in 13, second or third in 2, and lower than third in 1">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="c"></i>
+          </div>
+          <ul class="key"><li><i></i>Ranked first: 13</li><li><i class="b"></i>Second or third: 2</li><li><i class="c"></i>Not in top three: 1</li></ul>
+          <p class="n">One cell per query, sorted by outcome.</p>
+        </figure>
+      </div>
+    </article>
+  </div></section>
+
+  <!-- Selected projects -->
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Selected projects</h2><a class="go" href="#projects">All projects</a></div>
+    <div class="duo">
+      <article class="panel">
+        <div class="bar-h"><b>Credit risk and machine learning</b><span>Project</span></div>
+        <div class="body">
+          <h3><a href="#ecl-engine">IFRS 9 Expected Credit Loss Engine</a></h3>
+          <p>Applies statistical and machine-learning models of default, prepayment and loss to public US mortgage data, then provisions the portfolio under the RBI 2026 Directions.</p>
+          <a class="go" href="#ecl-engine" aria-label="View project: Expected Credit Loss Engine">View project</a>
+        </div>
+        <figure class="inst">
+          <p class="t">Regulatory floors and overlays, more than the models, set the provision</p>
+          <div class="rows">
+            <div><span>Modelled ECL</span><b>USD 154.7m</b><i><s style="width:12.6%"></s></i></div>
+            <div><span>After floors and overlays</span><b>USD 1,229.9m</b><i><s class="k" style="width:100%"></s></i></div>
+          </div>
+          <p class="n">Estimated on US prime mortgages, not Indian loans.</p>
+        </figure>
+      </article>
+      <article class="panel">
+        <div class="bar-h"><b>Computational finance</b><span>Project</span></div>
+        <div class="body">
+          <h3><a href="#aad-greeks">Monte Carlo Greeks using Adjoint Algorithmic Differentiation</a></h3>
+          <p>Computes the price sensitivities of a basket option by automatic differentiation and checks them against a closed form.</p>
+          <a class="go" href="#aad-greeks" aria-label="View project: Monte Carlo Greeks">View project</a>
+        </div>
+        <figure class="inst">
+          <p class="t">Mean squared z-score against the closed form (1.00 = calibrated)</p>
+          <div class="ax" role="img" aria-label="Mean squared z-score 1.03, interval 1.00 to 1.06, against a reference of 1.00">
+            <span class="k" style="left:0" data-v="0.95"></span><span class="k ref" style="left:33.33%" data-v="1.00"></span><span class="k" style="left:66.67%" data-v="1.05"></span><span class="k" style="left:100%" data-v="1.10"></span>
+            <span class="w" style="left:33.33%;width:40%"></span><span class="pt" style="left:53.33%"></span>
+            <span class="lb" style="left:53.33%">1.03 [1.00, 1.06]</span>
+          </div>
+          <p class="n">1,325 sensitivities, 200 random seeds.</p>
+        </figure>
+      </article>
+    </div>
+  </div></section>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" id="about" hidden>
+  <div class="band"><div class="wrap">
+    <h1>About</h1>
+    <p class="lede" style="margin-top:18px">Computer Science undergraduate with research experience in Artificial Intelligence and Machine Learning, and a deep interest in Quantitative Finance.</p>
+    <p class="lede mute">My two accepted conference papers are in AI and machine learning. My working paper is in financial econometrics, and my long-term direction is quantitative finance, financial modelling, computational finance and risk analytics.</p>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <h2>Quantitative finance interests</h2>
+    <p class="lede mute" style="margin-top:12px">Areas I am developing through my working paper, projects and study. I am drawn to causal identification, careful inference and computation.</p>
+    <div class="cols">
+      <div><h3>Market microstructure</h3><p>How settlement, expiry and trading rules move intraday prices, volatility and liquidity.</p></div>
+      <div><h3>Financial econometrics</h3><p>Panel fixed effects, natural experiments, difference-in-differences, randomization inference and robust standard errors.</p></div>
+      <div><h3>Credit risk modelling</h3><p>PD, LGD and EAD models, IFRS 9 and RBI expected credit loss, macro scenarios and regulatory overlays.</p></div>
+      <div><h3>Computational finance and FinTech</h3><p>Monte Carlo pricing, algorithmic differentiation, estimator variance, and reliable retrieval and LLM systems for finance.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap two">
+    <div>
+      <h2>Education</h2>
+      <ul class="list">
+        <li><span class="t">B.Tech in Computer Science and Engineering, Bennett University, Greater Noida</span><span class="pill wp">2023–2027</span><span class="s">CGPA 7.62 / 10. 2nd Prize, ‘Write it Right’ Research Hackathon.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Methods and tools</h2>
+      <dl class="sk">
+        <dt>Quantitative</dt><dd>Monte Carlo simulation, AAD, option pricing and Greeks, PD / LGD / EAD / ECL modelling</dd>
+        <dt>Inference</dt><dd>Fixed-effects panels, difference-in-differences, randomization inference, Driscoll–Kraay errors, bootstrap CIs</dd>
+        <dt>ML and NLP</dt><dd>RAG and GraphRAG, LLM evaluation, Sentence-BERT and BGE embeddings, PyTorch, scikit-learn, LightGBM</dd>
+        <dt>Tools</dt><dd>Python (JAX, NumPy, pandas, statsmodels), SQL, DuckDB, Neo4j, LangGraph, Git, LaTeX</dd>
+        <dt>Languages</dt><dd>English (proficient), Hindi (native)</dd>
+      </dl>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ RESEARCH ============ -->
+<section data-tab="research" id="research" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Research</h1>
+    <p class="lede mute" style="margin-top:14px">One working paper in financial econometrics and two accepted conference papers in machine learning. Each paper has a short video walkthrough of the question, method and results.</p>
+    <div class="jump">
+      <a href="#options-expiry">Options expiry in India</a>
+      <a href="#prompt-firewall">Prompt-injection firewall</a>
+      <a href="#emergency-vehicle">Emergency vehicle detection</a>
+    </div>
+  </div></div>
+
+  <article class="band" id="options-expiry"><div class="wrap paper">
+    <div>
+      <div class="meta"><span class="pill wp">Working paper</span><span>2026</span><span>Co-author</span></div>
+      <h2>Expiry-Day Volatility and the Settlement Window: Evidence from India’s Index-Option Calendar Changes</h2>
+      <p class="authors">Yash Yadav and Vikash Yadav</p>
+      <h3 class="q">Question</h3>
+      <p>India’s exchanges have moved the weekday on which weekly index options expire several times. Does expiry make the whole trading day more volatile, or is the effect confined to the close, when contracts settle?</p>
+      <h3 class="q">Identification</h3>
+      <p>Each change to the expiry calendar shifts which day is an expiry day for reasons unrelated to that day’s news. The full panel covers eleven changes between 2016 and 2025, eight for Nifty 50, Bank Nifty and Sensex and three for the smaller Midcap Select. One-minute data begin in 2021, so the settlement-window estimates rely on six of them plus holiday shifts. Regressions include index-by-weekday and index-by-week fixed effects.</p>
+      <h3 class="q">Inference</h3>
+      <p>Standard errors are clustered by calendar week, with Driscoll–Kraay errors as a check. As a design-based check, we re-run the estimate on 1,000 placebo expiry calendars and ask how often a fake calendar produces an effect as large as the real one.</p>
+      <h3 class="q">Findings</h3>
+      <p>Over the whole day, weekly expiry has no detectable effect on variance (−2.4%, 95% CI −8.4% to +4.0%). In the 15:00–15:30 settlement window, one-minute realized variance rises by 53% on weekly expiries (95% CI +40.5% to +66.7%) and 67% on monthly ones. Across 1,000 placebo calendars none gives an effect as large (p = 0.001). Pooling the six changes, window variance rises 65% on weekdays that gain an expiry and falls 31% on those that lose one.</p>
+      <h3 class="q">Robustness and limits</h3>
+      <p>The weekly estimate falls to +29.8% with date fixed effects, +21.3% using five-minute returns and +20.3% without Sensex; all remain significant. Variance is already 39.5% higher in the 14:45–15:00 slot, so the effect starts just before the window.</p>
+      <figure class="f1" aria-label="Figure 1: expiry-day variance estimate">
+        <p class="cap"><b>Figure 1.</b> Change in price variance during the 15:00–15:30 settlement window on weekly index-option expiry days, India</p>
+        <div class="big">+53%</div>
+        <div class="plot" role="img" aria-label="Point estimate plus 53 percent, 95 percent confidence interval plus 40 to plus 67 percent">
+          <div class="grid"><span style="left:0" data-v="0%"></span><span style="left:25%" data-v="+20%"></span><span style="left:50%" data-v="+40%"></span><span style="left:75%" data-v="+60%"></span><span style="left:100%" data-v="+80%"></span></div>
+          <div class="bar" style="width:66.25%"></div>
+          <div class="ci" style="left:50%;width:33.75%"></div>
+          <div class="lab" style="left:50%;top:4%">95% CI +40% to +67%</div>
+        </div>
+        <p class="note">Fixed-effects panel estimate from one-minute data, 2021–2026, covering six expiry-calendar changes. Randomization inference against 1,000 placebo calendars: p = 0.001.</p>
+      </figure>
+      <h3 class="q">Why it matters</h3>
+      <p>Expiry scheduling is a live policy choice for exchanges and regulators. Locating the volatility in the settlement window points to the closing mechanism, rather than the expiry day as a whole, as the place where execution risk and design changes matter.</p>
+    </div>
+    <aside class="side">
+      <div class="video" data-video="options-expiry"></div>
+      <dl class="kv">
+        <div><dt>Whole-day variance, weekly expiry</dt><dd>−2.4%</dd></div>
+        <div><dt>Settlement-window variance</dt><dd>+53%</dd></div>
+        <div><dt>95% confidence interval</dt><dd>+40.5% to +66.7%</dd></div>
+        <div><dt>Calendar changes, all / one-minute sample</dt><dd>11 / 6</dd></div>
+        <div><dt>Placebo calendars, p-value</dt><dd>1,000, p = 0.001</dd></div>
+      </dl>
+      <div class="eq"><span class="tex" data-tex="p=\frac{1+\sum_{k=1}^{K}\mathbf{1}\left\{|\hat\beta^{(k)}|\ge|\hat\beta|\right\}}{1+K},\qquad K=1000"></span><small>Randomization-inference p-value: the share of placebo calendars whose estimate is at least as large as the real one.</small></div>
+      <div class="tags"><span>Panel fixed effects</span><span>Natural experiment</span><span>Randomization inference</span><span>Driscoll–Kraay SEs</span><span>Intraday data</span></div>
+      <div class="links"><a href="https://github.com/vicky123411/india-options-expiry-effects">Code on GitHub</a></div>
+    </aside>
+  </div></article>
+
+  <article class="band" id="prompt-firewall"><div class="wrap paper">
+    <div>
+      <div class="meta"><span class="pill">Accepted</span><span>8th ICCIS, 2026</span><span>First author</span></div>
+      <h2>Self-Learning Multi-Layer Firewall for Prompt Injection Defense in Large Language Models</h2>
+      <p class="authors">Yash Yadav and Vikash</p>
+      <h3 class="q">Question</h3>
+      <p>Prompt-injection attacks change faster than hand-written filters can be updated. Can a defence learn from the attacks it confirms, without retraining, while keeping false alarms low on legitimate prompts that share their vocabulary?</p>
+      <h3 class="q">Design</h3>
+      <p>Three layers run in sequence, cheapest first. Rules are applied to the raw prompt and to decoded versions of it. A Sentence-BERT memory then compares the prompt with both confirmed attacks and benign references, using thresholds recalibrated after every update. Only uncertain or flagged prompts reach a judge, which can be an LLM (Llama-3.1-8B) or a local DeBERTa classifier. All reported results use the DeBERTa judge.</p>
+      <h3 class="q">Self-learning loop</h3>
+      <p>Confirmed attacks are stored in the memory and, where possible, turned into new rules that are kept only if they match no benign reference prompt. No model weights change.</p>
+      <h3 class="q">Results</h3>
+      <p>The data are 610 prompts: 300 attacks and 310 benign, 80 of which deliberately use attack vocabulary. On the same 305 held-out prompts over five random splits, learning from its own judge decisions raised detection from 55.9% to 92.1%, and from 40.4% to 94.8% on novel attacks. False positives rose from 0% to 1.8% overall and to 7.0% on the hard benign prompts. Final F1 is 0.950, against 0.952 for DeBERTa run on every prompt.</p>
+      <h3 class="q">Limits</h3>
+      <p>Judge calls rose from 13.5% to 26.0% of prompts, so learning did not make the system cheaper. Without the judge it detects only 54.4% of attacks. The prompts are short, single-turn and written by the authors, and the LLM judge was not measured.</p>
+      <h3 class="q">Why it matters</h3>
+      <p>Assistants and retrieval systems built on LLMs need defences whose behaviour can be measured and audited. Scoring every learning stage on the same held-out prompts separates what was learned from how hard the test was.</p>
+    </div>
+    <aside class="side">
+      <div class="video" data-video="prompt-firewall"></div>
+      <dl class="kv">
+        <div><dt>Detection rate</dt><dd>55.9% → 92.1%</dd></div>
+        <div><dt>False-positive rate</dt><dd>0% → 1.8%</dd></div>
+        <div><dt>F1, firewall / DeBERTa alone</dt><dd>0.950 / 0.952</dd></div>
+        <div><dt>Judge in reported runs</dt><dd>DeBERTa-v3</dd></div>
+      </dl>
+      <div class="tags"><span>LLM security</span><span>Sentence-BERT</span><span>Adaptive thresholds</span><span>Over-defense</span><span>Online learning</span></div>
+      <div class="links"><a href="https://github.com/Coderyash05/LLM_Prompt_Firewall">Code on GitHub</a></div>
+    </aside>
+  </div></article>
+
+  <article class="band" id="emergency-vehicle"><div class="wrap paper">
+    <div>
+      <div class="meta"><span class="pill">Accepted</span><span>IICIT 2027</span><span>Co-author</span></div>
+      <h2>Robust Emergency Vehicle Detection with Audio-Visual Late Fusion: A Benchmark and Diagnosis</h2>
+      <p class="authors">Vikash, Yash Yadav, Aman Singh and Madan Lal Saini</p>
+      <h3 class="q">Question</h3>
+      <p>An ambulance can often be heard before it is seen, and seen when its siren is drowned out by traffic. Does combining them make detection more reliable, and does learning a separate weight for each sample beat a fixed rule?</p>
+      <h3 class="q">Approach</h3>
+      <p>A MobileNetV3-Small image model and a log-Mel audio CNN, 1.67 million parameters in total, are calibrated by temperature scaling and combined at the decision stage. Fixed rules are compared with logistic and MLP reliability gates on three benchmarks: 28,000 composite pairs, 9,155 real clips and an out-of-source test. Images and sound are degraded at five severities.</p>
+      <h3 class="q">Results</h3>
+      <p>On composite pairs, AUPRC rises from 0.853 (vision) and 0.786 (audio) to 0.917 with noisy-OR, a fixed rule. In the strongest simulated fog, vision F1 falls from 0.73 to 0.15 while the fusion rules tested stay at or above 0.54. On real clips audio alone already reaches 0.969, and fusion adds little (0.973).</p>
+      <h3 class="q">Diagnosis</h3>
+      <p>Learned gates add at most 0.006 AUPRC on composite pairs, give no significant gain on real clips, and fall behind on out-of-source clips (0.892 against 0.905). Their coefficients show that they mostly reuse the calibrated confidences noisy-OR already has.</p>
+      <h3 class="q">Limits</h3>
+      <p>Composite pairs lack natural audio-visual correlation, corruptions are synthetic, and no Indian data were used.</p>
+    </div>
+    <aside class="side">
+      <div class="video" data-video="emergency-vehicle"></div>
+      <dl class="kv">
+        <div><dt>Vision / audio / noisy-OR, AUPRC</dt><dd>0.853 / 0.786 / 0.917</dd></div>
+        <div><dt>Real clips, audio / noisy-OR</dt><dd>0.969 / 0.973</dd></div>
+        <div><dt>Out-of-source, gate / noisy-OR</dt><dd>0.892 / 0.905</dd></div>
+        <div><dt>Parameters</dt><dd>1.67M</dd></div>
+      </dl>
+      <div class="tags"><span>Multimodal learning</span><span>Late fusion</span><span>Calibration</span><span>Robustness</span></div>
+      <div class="links"><a href="https://github.com/vicky123411/Dynamic-Modality-Switching-for-Robust-Emergency-Vehicle-Detection">Code on GitHub</a></div>
+    </aside>
+  </div></article>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section data-tab="projects" id="projects" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Quantitative projects</h1>
+    <p class="lede mute" style="margin-top:14px">Two research-grade builds, each validated against a closed form or out-of-time data before any result is reported.</p>
+  </div></div>
+
+  <article class="band" id="ecl-engine"><div class="wrap paper">
+    <div>
+      <div class="meta"><span class="pill wp">Project</span><span>2026</span><span>Python, LightGBM, statsmodels, DuckDB</span></div>
+      <h2>IFRS 9 Expected Credit Loss Engine under RBI 2026 Directions</h2>
+      <h3 class="q">Scope</h3>
+      <p>An end-to-end ECL engine on a USD 82.3bn book of US prime mortgages: 1.375 million Freddie Mac loans from 1999 to 2026, staged into the three IFRS 9 impairment stages and provisioned under the RBI 2026 rules.</p>
+      <h3 class="q">Models</h3>
+      <p>A weight-of-evidence logistic PD scorecard with a LightGBM challenger; a Vasicek point-in-time macro satellite; competing-risk lifetime PD that separates default from prepayment; cure-adjusted LGD; and three probability-weighted macroeconomic scenarios.</p>
+      <h3 class="q">Validation</h3>
+      <p>Holdout Gini 0.80 and out-of-time Gini 0.69–0.75. A 12-month backtest gives 1.11 times actual-to-predicted defaults.</p>
+      <h3 class="q">Finding</h3>
+      <p>Modelled ECL is USD 154.7m, 0.19% coverage. After prudential floors and overlays the total provision is USD 1,229.9m, about eight times larger. On low-risk prime mortgages, regulatory floors rather than models drive the provision.</p>
+    </div>
+    <aside class="side">
+      <figure class="f1">
+        <p class="cap"><b>Figure 2.</b> Modelled ECL against the provision after floors and overlays, USD m</p>
+        <div class="hbars">
+          <div class="hb"><span>Modelled ECL</span><b>154.7</b><i><s style="width:12.6%"></s></i></div>
+          <div class="hb"><span>Total provision after floors</span><b>1,229.9</b><i><s class="k" style="width:100%"></s></i></div>
+        </div>
+      </figure>
+      <div class="eq"><span class="tex" data-tex="\mathrm{ECL}=\sum_{s}w_s\sum_{t=1}^{T}\mathrm{PD}^{(s)}_t\,\mathrm{LGD}^{(s)}_t\,\mathrm{EAD}_t\,D_t"></span><small>Probability-weighted lifetime ECL over scenarios s; stage 1 uses a 12-month horizon.</small></div>
+      <div class="eq"><span class="tex" data-tex="\mathrm{PD}_{\mathrm{PIT}}=\Phi\!\left(\frac{\Phi^{-1}(\mathrm{PD}_{\mathrm{TTC}})-\sqrt{\rho}\,Z}{\sqrt{1-\rho}}\right)"></span><small>Vasicek link from through-the-cycle to point-in-time PD, driven by the macro factor Z.</small></div>
+      <div class="tags"><span>PD scorecard</span><span>Competing risks</span><span>LGD</span><span>Scenario weighting</span><span>Backtesting</span></div>
+    </aside>
+  </div></article>
+
+  <article class="band" id="aad-greeks"><div class="wrap paper">
+    <div>
+      <div class="meta"><span class="pill wp">Project</span><span>2026</span><span>Python, JAX</span></div>
+      <h2>Monte Carlo Greeks via Adjoint Algorithmic Differentiation</h2>
+      <h3 class="q">Scope</h3>
+      <p>A Monte Carlo pricing engine for a 50-asset basket option in JAX that returns the price and all 1,325 first- and second-order sensitivities by reverse-mode automatic differentiation: 50 deltas and the 1,275 distinct gammas and cross-gammas.</p>
+      <h3 class="q">Validation</h3>
+      <p>Every sensitivity is tested against the closed form for a geometric basket across 200 random seeds. If the standard errors are calibrated, the squared z-score of each estimate against the closed form should average 1; the observed mean is 1.03 [1.00, 1.06], with no detectable bias.</p>
+      <h3 class="q">Estimator comparison</h3>
+      <p>AAD is benchmarked against finite-difference and likelihood-ratio estimators over a 20-cell grid of strikes and maturities, with paired-bootstrap confidence intervals on the differences.</p>
+    </div>
+    <aside class="side">
+      <figure class="tri">
+        <p class="cap"><b>Figure 3.</b> Every sensitivity computed: the delta vector and the lower triangle of the 50 × 50 gamma matrix</p>
+        <svg id="hess" viewBox="0 0 532 502" role="img" aria-label="50 delta cells beside a 50 by 50 lower-triangular matrix of 1,275 gamma cells"></svg>
+        <div class="legend"><span><i style="background:var(--acc)"></i>50 deltas</span><span><i style="background:var(--ink)"></i>50 gammas</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,var(--panel))"></i>1,225 cross-gammas</span></div>
+      </figure>
+      <div class="eq"><span class="tex" data-tex="\Delta_i=\frac{\partial V}{\partial S^i_0},\quad \Gamma_{ij}=\frac{\partial^2 V}{\partial S^i_0\,\partial S^j_0},\quad 50+\tfrac{50\cdot 51}{2}=1325"></span></div>
+      <div class="tags"><span>Monte Carlo</span><span>AAD</span><span>Likelihood ratio</span><span>Finite differences</span><span>Bootstrap</span></div>
+      <div class="links"><a href="https://github.com/Coderyash05/mc-aad-greeks">Code on GitHub</a></div>
+    </aside>
+  </div></article>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section data-tab="experience" id="experience" hidden>
+  <div class="band"><div class="wrap">
+    <h1>Experience</h1>
+  </div></div>
+  <article class="band" id="ey"><div class="wrap paper">
+    <div>
+      <div class="meta"><span class="pill">1 Sep – 30 Nov 2026</span><span>India</span></div>
+      <h2>AI/ML Intern, Ernst &amp; Young LLP (EY)</h2>
+      <p class="authors">Tax, TTT Consulting function</p>
+      <h3 class="q">Applied research problem</h3>
+      <p>Tax-litigation research depends on finding the few precedent cases that bear on a question, and plain keyword or vector search misses the links between cases, statutes and issues.</p>
+      <h3 class="q">What I built</h3>
+      <p>A GraphRAG research assistant that combines Neo4j graph retrieval with BGE-embedding vector search, orchestrated through LangGraph, to retrieve relevant cases and supporting context for LLM-generated answers.</p>
+      <h3 class="q">Evaluation</h3>
+      <p>On 16 tax-litigation queries, the correct case ranked first for 13 (Hit@1 81%) and in the top three for 15 (Hit@3 94%), with a mean reciprocal rank of 0.86.</p>
+      <div class="links" style="margin-top:20px"><a href="certificates/EY_Internship_Certificate.pdf">Internship certificate (PDF)</a></div>
+    </div>
+    <aside class="side">
+      <figure class="f1">
+        <p class="cap"><b>Figure 4.</b> Retrieval quality on 16 tax-litigation queries</p>
+        <div class="hbars">
+          <div class="hb"><span>Hit@1 (13 of 16)</span><b>81%</b><i><s style="width:81.25%"></s></i></div>
+          <div class="hb"><span>Hit@3 (15 of 16)</span><b>94%</b><i><s style="width:93.75%"></s></i></div>
+          <div class="hb"><span>Mean reciprocal rank</span><b>0.86</b><i><s class="k" style="width:86%"></s></i></div>
+        </div>
+      </figure>
+      <div class="tags"><span>GraphRAG</span><span>Neo4j</span><span>BGE embeddings</span><span>LangGraph</span><span>Retrieval evaluation</span></div>
+    </aside>
+  </div></article>
+</section>
+</main>
+
+<footer class="foot" id="contact"><div class="wrap">
+  <div class="cols2">
+    <div>
+      <h2>Open to research internships and research collaborations for 2027.</h2>
+    </div>
+    <ul>
+      <li><a href="mailto:yashyadavfh@gmail.com">Email <span>yashyadavfh@gmail.com</span></a></li>
+      <li><a href="https://linkedin.com/in/yash-yadav-tech">LinkedIn <span>yash-yadav-tech</span></a></li>
+      <li><a href="https://github.com/Coderyash05">GitHub <span>Coderyash05</span></a></li>
+      <li><a href="assets/Yash_Yadav_CV.pdf" download>Download CV <span>PDF</span></a></li>
+    </ul>
+  </div>
+  <div class="end"><span>© 2026 Yash Yadav</span><span>Greater Noida, India</span></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+  /* Paste each video link here when it is ready. Accepts YouTube, Google Drive "share" links,
+     or a path to your own file such as "videos/options-expiry.mp4". Leave "" to show the placeholder. */
+  const VIDEOS = {
+    "options-expiry": "videos/expiry_day_en.mp4",
+    "prompt-firewall": "videos/prompt_firewall_en.mp4",
+    "emergency-vehicle": "videos/emergency_vehicle_en.mp4"
+  };
+
+  const embedFor = (url) => {
+    const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+    if (yt) return { kind: "iframe", src: "https://www.youtube-nocookie.com/embed/" + yt[1] };
+    const gd = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+    if (gd) return { kind: "iframe", src: "https://drive.google.com/file/d/" + gd[1] + "/preview" };
+    if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) return { kind: "video", src: url };
+    return { kind: "iframe", src: url };
+  };
+
+  for (const box of document.querySelectorAll("[data-video]")) {
+    const url = (VIDEOS[box.dataset.video] || "").trim();
+    if (url) {
+      const e = embedFor(url);
+      const el = document.createElement(e.kind);
+      el.src = e.src;
+      if (e.kind === "video") { el.controls = true; el.preload = "metadata"; el.playsInline = true; el.poster = url.replace(/\.\w+$/, ".jpg"); el.setAttribute("aria-label", "Video explanation: " + box.closest("article").querySelector("h2").textContent); }
+      else { el.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"; el.allowFullscreen = true; el.loading = "lazy"; el.title = "Video explanation"; }
+      box.appendChild(el);
+    } else {
+      box.innerHTML = '<div class="ph"><div class="play" aria-hidden="true"></div><b>Video explanation</b><span>Walkthrough of question, method and results, being recorded</span></div>';
+    }
+  }
+
+  /* Figure 3: deltas + lower-triangular gamma matrix */
+  const svg = document.getElementById("hess");
+  if (svg) {
+    const n = 50, c = 10, g = 9, x0 = 32;
+    let out = "";
+    for (let i = 0; i < n; i++) {
+      out += `<rect x="0" y="${i * c}" width="${g}" height="${g}" fill="var(--acc)"/>`;
+      for (let j = 0; j <= i; j++) {
+        const fill = i === j ? "var(--ink)" : "color-mix(in srgb,var(--acc) 35%,var(--panel))";
+        out += `<rect x="${x0 + j * c}" y="${i * c}" width="${g}" height="${g}" fill="${fill}"/>`;
+      }
+    }
+    svg.innerHTML = out;
+  }
+
+  /* Equations: native MathML via KaTeX, TeX source as fallback */
+  for (const el of document.querySelectorAll(".tex")) {
+    const tex = el.dataset.tex;
+    try {
+      if (!window.katex) throw 0;
+      window.katex.render(tex, el, { output: "mathml", displayMode: true, throwOnError: false });
+    } catch (e) {
+      const code = document.createElement("code");
+      code.textContent = tex;
+      el.appendChild(code);
+    }
+  }
+
+  /* Mobile menu */
+  const menu = document.querySelector(".menu");
+  const nav = document.getElementById("nav");
+  const setMenu = (open) => {
+    nav.classList.toggle("open", open);
+    menu.setAttribute("aria-expanded", String(open));
+    menu.textContent = open ? "Close" : "Menu";
+  };
+  menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+  nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", (e) => { if (!e.target.closest(".top")) setMenu(false); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); menu.focus(); }
+  });
+
+  /* Tabs on the URL hash: a tab name, or the id of anything inside a tab.
+     Ids outside the tabs (#contact, #main) keep the current tab and scroll to the target. */
+  const tabs = ["overview", "about", "research", "projects", "experience"];
+  const sections = document.querySelectorAll("[data-tab]");
+  const links = document.querySelectorAll("#nav a");
+  let tab = "overview";
+  const route = () => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    let target = null;
+    if (tabs.includes(h)) tab = h;
+    else if (!h) tab = "overview";
+    else {
+      target = document.getElementById(h);
+      const sec = target && target.closest("[data-tab]");
+      if (sec) tab = sec.dataset.tab;
+    }
+    sections.forEach(s => { s.hidden = s.dataset.tab !== tab; });
+    links.forEach(a => {
+      if (a.getAttribute("href") === "#" + tab) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
+  };
+  window.addEventListener("hashchange", route);
+  route();
+}
+</script>
+</body>
+</html>
