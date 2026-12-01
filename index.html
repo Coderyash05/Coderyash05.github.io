@@ -82,6 +82,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset
 .metrics dd{margin:0;flex:none;font:500 44px/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--acc)}
 .metrics dt{font-size:15px;line-height:1.35;color:var(--mute);max-width:18ch}
 
+/* ---------- About: intro with portrait ---------- */
+.about-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);gap:clamp(28px,5vw,72px);align-items:center}
+.about-top .portrait{border:1px solid var(--rule)}
+
 /* ---------- Home: sections ---------- */
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .works{list-style:none;margin:0;padding:0}
@@ -240,7 +244,7 @@ article.band .hb i{background:var(--panel)}
 }
 /* ---------- Mobile ---------- */
 @media(max-width:680px){
-.hero,.duo,.wide .split,.ask,.foot .cols2,.cols{grid-template-columns:minmax(0,1fr)!important}
+.hero,.about-top,.duo,.wide .split,.ask,.foot .cols2,.cols{grid-template-columns:minmax(0,1fr)!important}
 .wide .split>.inst{border-left:0;border-top:1px solid var(--rule)}
 .pitch{padding:28px 18px}
 .portrait{border-left:0;border-top:1px solid var(--rule)}
@@ -451,10 +455,16 @@ dl.sk dd{margin-bottom:10px}
 
 <!-- ============ ABOUT ============ -->
 <section data-tab="about" id="about" hidden>
-  <div class="band"><div class="wrap">
+  <div class="band"><div class="wrap about-top">
+    <div>
     <h1>About</h1>
     <p class="lede" style="margin-top:18px">Computer Science undergraduate with research experience in Artificial Intelligence and Machine Learning, and a deep interest in Quantitative Finance.</p>
     <p class="lede mute">My two accepted conference papers are in AI and machine learning. My working paper is in financial econometrics, and my long-term direction is quantitative finance, financial modelling, computational finance and risk analytics.</p>
+    </div>
+    <figure class="portrait">
+      <div class="frame"><img src="assets/profile.jpg" width="1003" height="1254" alt="Portrait of Yash Yadav in a dark suit and white shirt"></div>
+      <figcaption>Yash Yadav · Researcher</figcaption>
+    </figure>
   </div></div>
 
   <div class="band"><div class="wrap">
