@@ -379,6 +379,22 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
 @media(max-width:900px){.pitch{padding-bottom:150px}}
 @media(max-width:680px){.pitch{padding-bottom:170px}}
 @media print{.eye,.progress,#scene{display:none!important}}
+/* ---------- Live 3D project: Hawkes LOB Terrain ---------- */
+.sim{position:relative;aspect-ratio:16/9;border:1px solid var(--rule);background:var(--bg);overflow:hidden}
+.sim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sim iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0f1115}
+.sim .launch{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;width:100%;border:0;padding:16px;cursor:pointer;color:var(--ink);font:inherit;text-align:center;
+  background:linear-gradient(180deg,rgba(11,17,23,.15),rgba(11,17,23,.72))}
+.sim .launch b{font:500 20px/1.2 var(--sans)}
+.sim .launch span{font-size:13.5px;color:var(--mute)}
+.sim .launch:hover .play,.sim .launch:focus-visible .play{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.sim .tag3d{position:absolute;top:10px;left:10px;z-index:1;font:600 12px/1 var(--mono);letter-spacing:.06em;color:var(--bg);background:var(--acc);padding:5px 8px;border-radius:2px;pointer-events:none}
+.feature3d .inst{padding:16px}
+.feature3d .inst .n{margin-top:12px}
+.paper>.full{grid-column:1/-1}
+.sim.big{aspect-ratio:16/9;min-height:520px}
+.sim-links{display:flex;flex-wrap:wrap;gap:8px 20px;font-weight:600;margin-top:10px}
+@media(max-width:680px){.sim.big{aspect-ratio:auto;height:82vh;min-height:0}}
 </style>
 </head>
 <body>
@@ -566,6 +582,23 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
   <!-- Selected projects -->
   <section class="band"><div class="wrap">
     <div class="head"><h2>Selected projects<span class="zh" lang="zh-Hant" aria-hidden="true">精選專案</span></h2><a class="go" href="#projects">All projects</a></div>
+    <article class="panel wide feature3d" style="margin-bottom:14px">
+      <div class="bar-h"><b>Market microstructure · interactive 3D</b><span>Project</span></div>
+      <div class="split">
+        <div class="body">
+          <h3><a href="#hawkes-lob-terrain">Hawkes LOB Terrain: a 3D limit order book with out-of-sample mid-price predictions</a></h3>
+          <p>Simulates a limit order book driven by a six-type Hawkes process, recovers the process by maximum likelihood, and predicts the next mid-price move walk-forward. The whole book replays as a live Three.js terrain in your browser.</p>
+          <div class="sim-links"><a class="go" href="#hawkes-lob-terrain" aria-label="View project: Hawkes LOB Terrain">View project</a><a class="go" href="#lob-sim" data-launch="lob-sim">Launch the 3D simulation</a></div>
+        </div>
+        <figure class="inst">
+          <a class="sim" href="#lob-sim" data-launch="lob-sim" aria-label="Launch the live 3D order-book simulation">
+            <span class="tag3d">3D · LIVE</span>
+            <img src="assets/hawkes-lob-terrain.jpg" width="1280" height="720" loading="lazy" alt="3D terrain of a simulated limit order book: teal bid depth and coral ask depth over time, a white mid-price line, and a prediction arrow marked right">
+          </a>
+          <p class="n">Beyond queue imbalance, the model learns <em>whether</em> the mid moves (move AUC 0.51 → 0.74), not <em>which way</em> (direction AUC about 0.59 either way). Synthetic data, not market data.</p>
+        </figure>
+      </div>
+    </article>
     <div class="duo">
       <article class="panel">
         <div class="bar-h"><b>Credit risk and machine learning</b><span>Project</span></div>
@@ -622,7 +655,7 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
     <h2>Quantitative finance interests</h2>
     <p class="lede mute" style="margin-top:12px">Areas I am developing through my working paper, projects and study. I am drawn to causal identification, careful inference and computation.</p>
     <div class="cols">
-      <div><h3>Market microstructure</h3><p>How settlement, expiry and trading rules move intraday prices, volatility and liquidity.</p></div>
+      <div><h3>Market microstructure</h3><p>How settlement, expiry and trading rules move intraday prices, volatility and liquidity. See the <a href="#hawkes-lob-terrain">3D order-book project</a>.</p></div>
       <div><h3>Financial econometrics</h3><p>Panel fixed effects, natural experiments, difference-in-differences, randomization inference and robust standard errors.</p></div>
       <div><h3>Credit risk modelling</h3><p>PD, LGD and EAD models, IFRS 9 and RBI expected credit loss, macro scenarios and regulatory overlays.</p></div>
       <div><h3>Computational finance and FinTech</h3><p>Monte Carlo pricing, algorithmic differentiation, estimator variance, and reliable retrieval and LLM systems for finance.</p></div>
@@ -770,8 +803,46 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
 <section data-tab="projects" id="projects" hidden>
   <div class="band"><div class="wrap">
     <h1>Quantitative projects<span class="zh" lang="zh-Hant" aria-hidden="true">量化專案</span></h1>
-    <p class="lede mute" style="margin-top:14px">Two research-grade builds, each validated against a closed form or out-of-time data before any result is reported.</p>
+    <p class="lede mute" style="margin-top:14px">Three research-grade builds, each validated against a closed form, known parameters or out-of-time data before any result is reported.</p>
   </div></div>
+
+  <article class="band" id="hawkes-lob-terrain"><div class="wrap paper">
+    <div>
+      <div class="meta"><span class="pill">Interactive 3D</span><span class="pill wp">Project</span><span>2026</span><span>Python, NumPy, SciPy, scikit-learn, Three.js</span></div>
+      <h2>Hawkes LOB Terrain: a 3D Limit Order Book with Out-of-Sample Mid-Price Predictions</h2>
+      <h3 class="q">Scope</h3>
+      <p>A six-type Hawkes process (limit, market and cancel orders on each side) is simulated by Ogata thinning and drives a level-2 order book. The same events feed a maximum-likelihood estimator and a mid-price direction model, and a Three.js page replays the book as a terrain with the model's predictions on top. All published results use synthetic data; the pipeline also runs on LOBSTER order-book files, whose results stay private under the data licence.</p>
+      <h3 class="q">Estimation</h3>
+      <p>The log-likelihood separates by event type, and for a fixed decay each part is concave in the baseline and excitation parameters, so the fit profiles a single decay rate per type. A vectorised log-space recursion matches a plain-loop reference to 1e-10. Across 8 seeds of about 28,000 events, baselines are recovered within 10%, decays within 17% and every branching ratio within 0.04, with time-rescaled residuals inside their 95% bands.</p>
+      <h3 class="q">Prediction</h3>
+      <p>The label is the sign of the mid-price change over the next 10 events (down, flat or up). Walk-forward over 5 test folds, with a purge gap of at least the horizon; Hawkes parameters for the intensity features are re-fitted on each fold's training window only, and intensities at time t use events strictly before t. Macro-F1 rises from 0.238 for the majority class to 0.480 ± 0.004.</p>
+      <h3 class="q">Finding</h3>
+      <p>Splitting the score shows what the model learns beyond queue imbalance: <em>whether</em> the mid moves, not <em>which way</em>. Move AUC climbs from 0.51 to 0.74, mostly from the spread, while direction AUC stays near 0.59, no better than queue imbalance alone. Fitted Hawkes intensities add a small, consistent amount (+0.017 move AUC; +0.008 direction AUC for gradient boosting, positive in all five folds).</p>
+      <h3 class="q">Robustness and limits</h3>
+      <p>Building the 3D view exposed a flaw in the first simulator: an emptied side was refilled 40 ticks away, so 1.8% of events produced price jumps that made up two thirds of all mid movement. Refilling one to three ticks from the opposite best cut moves larger than one tick from 85% to 15% of mid movement, confirmed on a second seed, and every result was re-run. The simulated order flow does not react to the book, which limits how much direction signal it can contain.</p>
+    </div>
+    <aside class="side">
+      <figure class="f1">
+        <p class="cap"><b>Figure 2.</b> Out-of-sample AUC on synthetic data: queue imbalance alone against book and Hawkes features. Bars show skill above chance: empty at AUC 0.5, full at a perfect 1.0.</p>
+        <div class="hbars">
+          <div class="hb"><span>Move AUC, queue imbalance only</span><b>0.51</b><i><s style="width:1.4%"></s></i></div>
+          <div class="hb"><span>Move AUC, book + Hawkes</span><b>0.74</b><i><s class="k" style="width:48.4%"></s></i></div>
+          <div class="hb"><span>Direction AUC, queue imbalance only</span><b>0.59</b><i><s style="width:17.8%"></s></i></div>
+          <div class="hb"><span>Direction AUC, book + Hawkes</span><b>0.58</b><i><s style="width:16.2%"></s></i></div>
+        </div>
+      </figure>
+      <div class="eq"><span class="tex" data-tex="\lambda_i(t)=\mu_i+\sum_{j=1}^{6}\sum_{t^j_m<t}\alpha_{ij}\,e^{-\beta_i\,(t-t^j_m)}"></span><small>Intensity of event type i: a baseline plus exponentially decaying excitation from every earlier event of type j.</small></div>
+      <div class="tags"><span>Hawkes processes</span><span>Maximum likelihood</span><span>Market microstructure</span><span>Walk-forward validation</span><span>Three.js</span></div>
+      <div class="links"><a href="https://github.com/Coderyash05/hawkes-lob-terrain">Code on GitHub</a><a href="https://coderyash05.github.io/hawkes-lob-terrain/" target="_blank" rel="noopener">Open the simulation full screen</a></div>
+    </aside>
+    <div class="full">
+      <div class="sim big" id="lob-sim" data-sim>
+        <span class="tag3d">3D · LIVE</span>
+        <img src="assets/hawkes-lob-terrain.jpg" width="1280" height="720" loading="lazy" alt="">
+        <button type="button" class="launch"><span class="play" aria-hidden="true"></span><b>Launch the 3D simulation</b><span>Synthetic order book with out-of-sample predictions. Drag to orbit, scroll to zoom, space to pause.</span></button>
+      </div>
+    </div>
+  </div></article>
 
   <article class="band" id="ecl-engine"><div class="wrap paper">
     <div>
@@ -788,7 +859,7 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
     </div>
     <aside class="side">
       <figure class="f1">
-        <p class="cap"><b>Figure 2.</b> Modelled ECL against the provision after floors and overlays, USD m</p>
+        <p class="cap"><b>Figure 3.</b> Modelled ECL against the provision after floors and overlays, USD m</p>
         <div class="hbars">
           <div class="hb"><span>Modelled ECL</span><b>154.7</b><i><s style="width:12.6%"></s></i></div>
           <div class="hb"><span>Total provision after floors</span><b>1,229.9</b><i><s class="k" style="width:100%"></s></i></div>
@@ -816,7 +887,7 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
     </div>
     <aside class="side">
       <figure class="tri">
-        <p class="cap"><b>Figure 3.</b> Every sensitivity computed: 50 deltas in the left column, 50 vegas on the diagonal, and one cell for each of the 1,225 asset-pair correlations</p>
+        <p class="cap"><b>Figure 4.</b> Every sensitivity computed: 50 deltas in the left column, 50 vegas on the diagonal, and one cell for each of the 1,225 asset-pair correlations</p>
         <svg id="hess" viewBox="0 0 532 502" role="img" aria-label="50 delta cells beside a 50 by 50 lower triangle with 50 vega cells on the diagonal and 1,225 correlation cells below it"></svg>
         <div class="legend"><span><i style="background:var(--acc)"></i>50 deltas</span><span><i style="background:var(--ink)"></i>50 vegas</span><span><i style="background:color-mix(in srgb,var(--acc) 35%,var(--panel))"></i>1,225 correlations</span></div>
       </figure>
@@ -847,7 +918,7 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
     </div>
     <aside class="side">
       <figure class="f1">
-        <p class="cap"><b>Figure 4.</b> Retrieval quality on 16 tax-litigation queries</p>
+        <p class="cap"><b>Figure 5.</b> Retrieval quality on 16 tax-litigation queries</p>
         <div class="hbars">
           <div class="hb"><span>Hit@1 (13 of 16)</span><b>81%</b><i><s style="width:81.25%"></s></i></div>
           <div class="hb"><span>Hit@3 (15 of 16)</span><b>94%</b><i><s style="width:93.75%"></s></i></div>
@@ -909,7 +980,7 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
     }
   }
 
-  /* Figure 3: deltas, vegas (diagonal) and pairwise correlations (below it) */
+  /* Figure 4: deltas, vegas (diagonal) and pairwise correlations (below it) */
   const svg = document.getElementById("hess");
   if (svg) {
     const n = 50, c = 10, g = 9, x0 = 32;
@@ -936,6 +1007,25 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
       el.appendChild(code);
     }
   }
+
+  /* Live 3D simulation: the iframe (WebGL and 0.4 MB of data) loads only when asked for */
+  const SIM_URL = "https://coderyash05.github.io/hawkes-lob-terrain/";
+  const launchSim = (box) => {
+    if (!box || box.querySelector("iframe")) return;
+    const f = document.createElement("iframe");
+    f.src = SIM_URL;
+    f.title = "Hawkes LOB Terrain: live 3D order-book simulation on synthetic data";
+    f.allow = "fullscreen";
+    f.allowFullscreen = true;
+    box.querySelectorAll(".launch,img,.tag3d").forEach(el => el.remove());   /* the live page has its own title */
+    box.appendChild(f);
+    f.focus({ preventScroll: true });
+  };
+  document.querySelectorAll("[data-sim] .launch").forEach(b => b.addEventListener("click", () => launchSim(b.closest("[data-sim]"))));
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-launch]");
+    if (a) launchSim(document.getElementById(a.dataset.launch));
+  });
 
   /* Mobile menu */
   const menu = document.querySelector(".menu");
@@ -1036,6 +1126,7 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
     ["HOME", "Home", "#overview"], ["ABOUT", "About", "#about"], ["RES", "Research", "#research"],
     ["EXPIRY", "Paper: expiry-day volatility", "#options-expiry"], ["FIREWALL", "Paper: prompt-injection firewall", "#prompt-firewall"],
     ["EVD", "Paper: emergency vehicle detection", "#emergency-vehicle"], ["PROJ", "Projects", "#projects"],
+    ["LOB", "Project: Hawkes LOB terrain (3D)", "#hawkes-lob-terrain"], ["3D", "Launch the 3D order-book simulation", "lob3d"],
     ["ECL", "Project: expected credit loss engine", "#ecl-engine"], ["GREEKS", "Project: Monte Carlo Greeks", "#aad-greeks"],
     ["SIM", "Run the live Monte Carlo again", "sim"], ["EXP", "Experience: EY", "#experience"],
     ["CV", "Download CV (PDF)", "assets/Yash_Yadav_CV.pdf"], ["GIT", "GitHub profile", "https://github.com/Coderyash05"],
@@ -1052,7 +1143,8 @@ h1 .zh,h2 .zh{font:500 .5em/1 var(--zh);letter-spacing:.14em;color:var(--pink);m
   const openPal = () => { if (pal.open) return; inp.value = ""; hits = CMDS; at = 0; pal.showModal(); paint(); inp.focus(); };
   const runCmd = (c) => {
     pal.close();
-    if (c[2] === "sim") { location.hash = "overview"; setTimeout(() => { $("#mc").scrollIntoView({ block: "center" }); mcReset(); }, 60); }
+    if (c[2] === "lob3d") { location.hash = "lob-sim"; setTimeout(() => { const b = $("#lob-sim .launch"); if (b) b.click(); }, 60); }
+    else if (c[2] === "sim") { location.hash = "overview"; setTimeout(() => { $("#mc").scrollIntoView({ block: "center" }); mcReset(); }, 60); }
     else location.href = c[2];
   };
   $("#cmd").addEventListener("click", openPal);
